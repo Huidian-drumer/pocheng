@@ -1,0 +1,49 @@
+{
+  "name": "pocheng",
+  "private": true,
+  "version": "0.1.0",
+  "description": "破城：小队部署与自动攻坚策略游戏原型",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Huidian-drumer/pocheng.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Huidian-drumer/pocheng/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:deployment-zh": "vite --host 127.0.0.1 --port 4176",
+    "dev:g4-fast": "vite --mode g4-dev-fast",
+    "dev:g4-legacy": "vite --mode g4-legacy",
+    "build": "tsc --noEmit && vite build",
+    "build:g4-fast": "tsc --noEmit && vite build --mode g4-dev-fast --outDir dist-g4-fast",
+    "build:g4-legacy": "tsc --noEmit && vite build --mode g4-legacy --outDir dist-g4-legacy",
+    "build:g45-bridge": "node ./node_modules/esbuild/bin/esbuild tools/g45-gameplay-host.ts --bundle --platform=node --format=esm --target=node20 --sourcemap --outfile=dist-g45-bridge/g45-gameplay-host.mjs",
+    "build:breakthrough-bridge": "node ./node_modules/esbuild/bin/esbuild tools/no328-breakthrough-gameplay-host.ts --bundle --platform=node --format=esm --target=node20 --sourcemap --outfile=dist-breakthrough-bridge/no328-breakthrough-gameplay-host.mjs",
+    "build:breakthrough-path-evidence": "node ./node_modules/esbuild/bin/esbuild tools/no328-breakthrough-path-evidence.ts --bundle --platform=node --format=esm --target=node20 --outfile=_tmp/no328-breakthrough-path-evidence.mjs",
+    "evidence:breakthrough-paths": "node _tmp/no328-breakthrough-path-evidence.mjs",
+    "build:breakthrough-diagnostics": "node ./node_modules/esbuild/bin/esbuild tools/no328-breakthrough-headless-diagnostics.ts --bundle --platform=node --format=esm --target=node20 --outfile=_tmp/no328-breakthrough-headless-diagnostics.mjs",
+    "evidence:breakthrough-diagnostics": "node _tmp/no328-breakthrough-headless-diagnostics.mjs",
+    "map:no328:canonical": "node tools/map-definition/canonical-map-definition.mjs --input config/maps/MAP01_FRONTIER_VILLAGE_NO328_RUSH_RIVER_V1.json --output config/maps/MAP01_FRONTIER_VILLAGE_NO328_RUSH_RIVER_V1.json",
+    "map:no328:check": "node tools/map-definition/canonical-map-definition.mjs --input config/maps/MAP01_FRONTIER_VILLAGE_NO328_RUSH_RIVER_V1.json --output config/maps/MAP01_FRONTIER_VILLAGE_NO328_RUSH_RIVER_V1.json --check",
+    "map:breakthrough:check": "node tools/map-definition/canonical-map-definition.mjs --input config/maps/NO328_CORE_VISIBLE_STATION_LIVENESS_FIX_V1.json --output config/maps/NO328_CORE_VISIBLE_STATION_LIVENESS_FIX_V1.json --check",
+    "map:breakthrough:baseline-check": "node tools/map-definition/canonical-map-definition.mjs --input config/maps/NO328_BREAKTHROUGH_PROTOTYPE_V0.json --output config/maps/NO328_BREAKTHROUGH_PROTOTYPE_V0.json --check",
+    "start:g45-bridge": "npm run build:g45-bridge && node dist-g45-bridge/g45-gameplay-host.mjs",
+    "start:breakthrough-bridge": "npm run build:breakthrough-bridge && node dist-breakthrough-bridge/no328-breakthrough-gameplay-host.mjs",
+    "preview": "vite preview",
+    "preview:g4-fast": "vite preview --outDir dist-g4-fast",
+    "preview:g4-legacy": "vite preview --outDir dist-g4-legacy",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.7",
+    "vitest": "^5.0.1"
+  }
+}

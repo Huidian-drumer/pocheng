@@ -1,0 +1,60 @@
+# JavaScript
+node_modules/
+dist/
+dist-*/
+.vitest/
+coverage/
+*.tsbuildinfo
+
+# Local runtime output
+ProductionEvidence/
+Evidence/
+Builds/
+Logs/
+tmp/
+_tmp/
+_audit-work/
+_incoming/
+
+# Tuanjie / Unity generated state
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+*.csproj
+*.sln
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Licensed asset roots (never commit)
+source_assets/
+Assets/TARBO-TowerDefensePack/
+Assets/ToonyTiny*/
+Assets/ToonyPeople*/
+Assets/StrategyDefense/ThirdPartyAssets/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+secrets*.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,151 @@
+:root {
+  color: #edf3f7;
+  background: #070b10;
+  font-family: Inter, "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(110, 77, 73, 0.23), transparent 58%),
+    #070b10;
+}
+
+button,
+output { font: inherit; }
+
+.g3-debug-shell {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 7px;
+  padding: 7px;
+  color: #edf3f7;
+  user-select: none;
+}
+
+.g3-debug-stage {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.g3-debug-stage canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 7px;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(232, 128, 115, 0.16);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.g3-debug-toolbar {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 11px;
+  padding: 6px 8px;
+  border: 1px solid rgba(194, 121, 111, 0.2);
+  border-radius: 8px;
+  background: rgba(14, 23, 32, 0.97);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.g3-debug-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.g3-debug-toolbar-group + .g3-debug-toolbar-group {
+  padding-left: 10px;
+  border-left: 1px solid rgba(148, 119, 116, 0.25);
+}
+
+.g3-debug-toolbar button {
+  height: 31px;
+  padding: 0 8px;
+  border: 1px solid rgba(143, 139, 148, 0.27);
+  border-radius: 5px;
+  color: #b9c8d2;
+  background: #192531;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  cursor: pointer;
+  transition: 100ms ease;
+}
+
+.g3-debug-toolbar button:hover {
+  color: #fff;
+  border-color: rgba(255, 120, 108, 0.7);
+  background: #302b35;
+}
+
+.g3-debug-toolbar button:focus-visible {
+  outline: 2px solid #ff7d72;
+  outline-offset: 2px;
+}
+
+.g3-debug-toolbar button.active {
+  color: #190a08;
+  border-color: #ff887d;
+  background: #ff887d;
+  box-shadow: 0 0 18px rgba(255, 112, 98, 0.22);
+}
+
+.g3-debug-toolbar button small {
+  margin-left: 3px;
+  opacity: 0.64;
+  font-size: 8px;
+}
+
+.g3-debug-runtime output {
+  display: inline-flex;
+  min-width: 265px;
+  height: 31px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 9px;
+  border-radius: 5px;
+  color: #f3d68b;
+  background: rgba(255, 205, 99, 0.08);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1180px), (max-height: 700px) {
+  .g3-debug-shell { gap: 4px; padding: 4px; }
+  .g3-debug-toolbar { gap: 4px 7px; padding: 4px; }
+  .g3-debug-toolbar button { height: 27px; padding: 0 6px; font-size: 9px; }
+  .g3-debug-toolbar button small { display: none; }
+  .g3-debug-runtime output { min-width: 170px; height: 27px; font-size: 8px; }
+}
+
+@media (max-width: 840px) {
+  .g3-debug-toolbar-group + .g3-debug-toolbar-group { padding-left: 0; border-left: 0; }
+  .g3-debug-orders { display: none; }
+  .g3-debug-runtime output { display: none; }
+}

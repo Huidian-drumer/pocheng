@@ -1,0 +1,579 @@
+:root {
+  color: #edf4f7;
+  background: #070c12;
+  font-family: Inter, "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body,
+#app {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background:
+    radial-gradient(circle at 50% -15%, rgba(42, 126, 164, 0.22), transparent 52%),
+    linear-gradient(180deg, #09111a 0%, #05090d 100%);
+}
+
+button,
+select,
+output,
+pre { font: inherit; }
+
+[hidden] { display: none !important; }
+
+.g4-playtest-shell {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 6px;
+  padding: 6px;
+  color: #edf4f7;
+  user-select: none;
+}
+
+.g4-playtest-stage {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.g4-playtest-canvas,
+.g4-playtest-stage canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  box-shadow:
+    0 22px 72px rgba(0, 0, 0, 0.52),
+    0 0 0 1px rgba(91, 187, 225, 0.18);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.g4-playtest-toolbar {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  padding: 6px 8px;
+  border: 1px solid rgba(105, 172, 199, 0.2);
+  border-radius: 9px;
+  background: rgba(13, 23, 33, 0.97);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.26);
+}
+
+.g4-playtest-toolbar-group {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.g4-playtest-toolbar-group + .g4-playtest-toolbar-group {
+  padding-left: 9px;
+  border-left: 1px solid rgba(116, 158, 175, 0.23);
+}
+
+.g4-playtest-toolbar button,
+.g4-playtest-toolbar select,
+.g4-debug-panel button,
+.g4-debug-panel select {
+  height: 32px;
+  border: 1px solid rgba(126, 154, 168, 0.3);
+  border-radius: 5px;
+  color: #c4d2da;
+  background: #182734;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.025em;
+  cursor: pointer;
+  transition: color 100ms ease, border-color 100ms ease, background 100ms ease, transform 100ms ease;
+}
+
+.g4-playtest-toolbar button {
+  padding: 0 8px;
+}
+
+.g4-playtest-toolbar select {
+  max-width: 235px;
+  padding: 0 8px;
+}
+
+.g4-playtest-toolbar button:hover:not(:disabled),
+.g4-playtest-toolbar select:hover:not(:disabled),
+.g4-debug-panel button:hover:not(:disabled),
+.g4-debug-panel select:hover:not(:disabled) {
+  color: #fff;
+  border-color: rgba(90, 205, 250, 0.68);
+  background: #223746;
+}
+
+.g4-playtest-toolbar button:active:not(:disabled),
+.g4-debug-panel button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.g4-playtest-toolbar button:focus-visible,
+.g4-playtest-toolbar select:focus-visible,
+.g4-debug-panel button:focus-visible,
+.g4-debug-panel select:focus-visible {
+  outline: 2px solid #56ceff;
+  outline-offset: 2px;
+}
+
+.g4-playtest-toolbar button:disabled,
+.g4-playtest-toolbar select:disabled,
+.g4-debug-panel button:disabled,
+.g4-debug-panel select:disabled {
+  color: #61727d;
+  border-color: rgba(105, 126, 137, 0.16);
+  background: #111b23;
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+.g4-playtest-toolbar button.active,
+.g4-playtest-toolbar button[aria-pressed="true"],
+.g4-playtest-toolbar button[data-active="true"] {
+  color: #06131b;
+  border-color: #67d6ff;
+  background: #67d6ff;
+  box-shadow: 0 0 18px rgba(71, 196, 246, 0.24);
+}
+
+.g4-deployment-cards button[data-g4-squad] {
+  position: relative;
+  min-width: 84px;
+  height: 38px;
+  padding: 3px 21px 3px 24px;
+  text-align: left;
+  color: #d5e7ef;
+  background: linear-gradient(180deg, #1b3343, #142431);
+}
+
+.g4-deployment-cards button[data-g4-squad] strong {
+  display: block;
+  overflow: hidden;
+  font-size: 9px;
+  line-height: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.g4-deployment-cards button[data-g4-squad] small {
+  display: block;
+  color: rgba(202, 226, 236, 0.62);
+  font-size: 7px;
+  line-height: 9px;
+}
+
+.g4-deployment-cards button[data-g4-squad] [data-g4-deployment-badge] {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  color: #7fddff;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 9px;
+  transform: translateY(-50%);
+}
+
+.g4-deployment-cards button[data-g4-squad]::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #63d1ff;
+  border-radius: 50%;
+  background: #0b4a6b;
+  transform: translateY(-50%);
+}
+
+.g4-deployment-cards button[data-g4-squad].active,
+.g4-deployment-cards button[data-g4-squad][aria-pressed="true"],
+.g4-deployment-cards button[data-g4-squad][data-active="true"] {
+  color: #06131b;
+  border-color: #8ee1ff;
+  background: #8ee1ff;
+}
+
+.g4-deployment-cards button[data-g4-squad].active::before,
+.g4-deployment-cards button[data-g4-squad][aria-pressed="true"]::before,
+.g4-deployment-cards button[data-g4-squad][data-active="true"]::before {
+  border-color: #06293a;
+  background: #fff;
+}
+
+.g4-deployment-cards button[data-g4-squad].active [data-g4-deployment-badge],
+.g4-deployment-cards button[data-g4-squad][aria-pressed="true"] [data-g4-deployment-badge],
+.g4-deployment-cards button[data-g4-squad][data-active="true"] [data-g4-deployment-badge] {
+  color: #083346;
+}
+
+.g4-deployment-cards button[data-g4-deploy="PRIMARY"] {
+  color: #75dcff;
+  border-color: rgba(72, 195, 241, 0.5);
+}
+
+.g4-deployment-cards button[data-g4-deploy="SECONDARY"] {
+  color: #b5ecff;
+  border-color: rgba(135, 213, 240, 0.42);
+}
+
+.g4-action-controls button[data-g4-action="HOLD"] {
+  color: #f1d18a;
+}
+
+.g4-action-controls button[data-g4-action="RETREAT"] {
+  color: #ddb1ff;
+}
+
+.g4-runtime-status {
+  margin-left: auto;
+}
+
+.g4-manual-setup {
+  flex: 1 1 100%;
+  justify-content: center;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(116, 158, 175, 0.16);
+}
+
+.g4-manual-setup label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #8ea5b3;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+}
+
+.g4-manual-badge {
+  display: inline-flex;
+  height: 25px;
+  align-items: center;
+  padding: 0 8px;
+  border: 1px solid rgba(96, 210, 255, 0.34);
+  border-radius: 5px;
+  color: #75dcff;
+  background: rgba(76, 188, 235, 0.08);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.g4-runtime-status output,
+.g4-playtest-toolbar output[data-g4-status] {
+  display: inline-flex;
+  min-width: 190px;
+  max-width: 330px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 9px;
+  overflow: hidden;
+  border-radius: 5px;
+  color: #f4d28b;
+  background: rgba(255, 205, 99, 0.075);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.g4-debug-panel {
+  min-width: 0;
+  max-height: min(34vh, 270px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 1.25fr);
+  gap: 8px;
+  padding: 8px;
+  overflow: auto;
+  border: 1px solid rgba(240, 183, 87, 0.3);
+  border-radius: 9px;
+  background: rgba(18, 23, 30, 0.985);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.28);
+  color: #dfe8ec;
+  user-select: text;
+}
+
+.g4-debug-panel[hidden] { display: none; }
+
+.g4-debug-panel::before {
+  content: "QA / DEBUG · HIDDEN BY DEFAULT · NON-PRODUCT INFORMATION";
+  grid-column: 1 / -1;
+  color: #efc66e;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.g4-debug-panel > div,
+.g4-debug-panel > section,
+.g4-debug-panel > form {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  gap: 5px;
+}
+
+.g4-debug-panel label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #869aa7;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.g4-debug-panel button,
+.g4-debug-panel select {
+  padding: 0 8px;
+}
+
+.g4-debug-panel select {
+  color: #dbe6eb;
+}
+
+.g4-debug-readout {
+  min-width: 0;
+  min-height: 90px;
+  max-height: 190px;
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+  border: 1px solid rgba(127, 151, 164, 0.18);
+  border-radius: 6px;
+  color: #9fc2d1;
+  background: #091119;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 9px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 1180px), (max-height: 760px) {
+  .g4-playtest-shell { gap: 4px; padding: 4px; }
+  .g4-playtest-toolbar { gap: 4px 6px; padding: 4px; }
+  .g4-playtest-toolbar-group { gap: 3px; }
+  .g4-playtest-toolbar-group + .g4-playtest-toolbar-group { padding-left: 5px; }
+  .g4-playtest-toolbar button { height: 27px; padding: 0 6px; font-size: 9px; }
+  .g4-playtest-toolbar select { height: 27px; max-width: 205px; padding: 0 5px; font-size: 8px; }
+  .g4-deployment-cards button[data-g4-squad] { min-width: 60px; height: 31px; padding-left: 18px; }
+  .g4-deployment-cards button[data-g4-squad]::before { left: 6px; width: 6px; height: 6px; }
+  .g4-runtime-status output,
+  .g4-playtest-toolbar output[data-g4-status] { min-width: 145px; height: 27px; font-size: 8px; }
+}
+
+@media (max-width: 920px) {
+  .g4-playtest-toolbar-group + .g4-playtest-toolbar-group { padding-left: 0; border-left: 0; }
+  .g4-runtime-status { margin-left: 0; }
+  .g4-debug-panel { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .g4-action-controls button[data-g4-action="HOLD"],
+  .g4-action-controls button[data-g4-action="RETREAT"] { display: none; }
+  .g4-runtime-status output,
+  .g4-playtest-toolbar output[data-g4-status] { display: none; }
+}
+
+/* G4.2 Interaction V2: Battle Group first, contextual world commands. */
+.g42-preparation-controls {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr) auto;
+  gap: 7px;
+  padding-top: 2px;
+  border-left: 0 !important;
+}
+
+.g42-group-panel {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  align-items: center;
+  gap: 5px;
+  padding: 4px 5px;
+  border: 1px solid rgba(89, 200, 242, 0.34);
+  border-radius: 7px;
+  background: linear-gradient(180deg, rgba(39, 91, 117, 0.34), rgba(14, 35, 47, 0.78));
+}
+
+.g42-group-panel.secondary {
+  border-color: rgba(201, 147, 246, 0.38);
+  background: linear-gradient(180deg, rgba(91, 63, 112, 0.3), rgba(28, 25, 43, 0.8));
+}
+
+.g42-group-panel header strong,
+.g42-group-panel header small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.g42-group-panel header strong {
+  color: #77dfff;
+  font-size: 10px;
+  letter-spacing: 0.045em;
+}
+
+.g42-group-panel.secondary header strong { color: #d9adff; }
+.g42-group-panel header small { margin-top: 2px; color: #7f96a3; font-size: 7px; }
+
+.g42-group-squads,
+.g42-combat-squad-cards,
+.g42-preset-controls,
+.g42-explicit-orders {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.g42-group-squads button,
+.g42-combat-squad-cards button {
+  position: relative;
+  min-width: 70px;
+  height: 36px !important;
+  padding: 3px 19px 3px 7px !important;
+  text-align: left;
+  color: #d8ebf3;
+  background: #183043;
+}
+
+.g42-group-squads button strong,
+.g42-group-squads button small,
+.g42-combat-squad-cards button strong,
+.g42-combat-squad-cards button small {
+  display: block;
+  overflow: hidden;
+  line-height: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.g42-group-squads button strong,
+.g42-combat-squad-cards button strong { font-size: 8px; }
+.g42-group-squads button small,
+.g42-combat-squad-cards button small { color: #8299a6; font-size: 7px; }
+
+.g42-group-squads [data-g4-group-badge] {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  display: grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  border-radius: 50%;
+  color: #10202a;
+  background: #ffe596;
+  font-size: 8px;
+  transform: translateY(-50%);
+}
+
+.g42-group-panel.secondary [data-g4-group-badge] { background: #d9adff; }
+
+.g42-start-attack {
+  min-width: 118px;
+  height: 42px !important;
+  color: #071a12 !important;
+  border-color: #82e6ac !important;
+  background: linear-gradient(180deg, #8aebb2, #5ccf8b) !important;
+  box-shadow: 0 0 22px rgba(83, 219, 139, 0.2);
+}
+
+.g42-combat-controls {
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.g42-preset-controls button {
+  min-width: 69px;
+  height: 38px !important;
+  color: #9bddf8;
+  border-color: rgba(91, 205, 249, 0.42);
+}
+
+.g42-preset-controls button[data-g4-select-preset="SECONDARY"] {
+  color: #dab2ff;
+  border-color: rgba(206, 157, 247, 0.45);
+}
+
+.g42-combat-squad-cards button {
+  min-width: 56px;
+  padding-right: 7px !important;
+}
+
+.g42-combat-squad-cards button[data-group="PRIMARY"] { border-bottom-color: #75dcff; }
+.g42-combat-squad-cards button[data-group="SECONDARY"] { border-bottom-color: #d9adff; }
+
+.g42-explicit-orders button {
+  min-width: 76px;
+  height: 40px !important;
+  font-size: 11px !important;
+}
+
+.g42-explicit-orders button[data-g4-action="HOLD"] { color: #f1d18a; }
+.g42-explicit-orders button[data-g4-action="RETREAT"] { color: #ddb1ff; }
+
+.g42-evidence-controls {
+  grid-column: 1 / -1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-top: 3px;
+  border-top: 1px solid rgba(240, 183, 87, 0.2);
+}
+
+.g42-evidence-controls::before {
+  content: "G4.2 EVIDENCE";
+  align-self: center;
+  margin-right: 3px;
+  color: #efc66e;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+@media (max-width: 980px) {
+  .g42-preparation-controls { grid-template-columns: 1fr 1fr; }
+  .g42-start-attack { grid-column: 1 / -1; width: 100%; }
+  .g42-group-panel { grid-template-columns: 72px minmax(0, 1fr); }
+  .g42-group-squads { flex-wrap: wrap; }
+}
+
+@media (max-width: 680px) {
+  .g42-preparation-controls { grid-template-columns: 1fr; }
+  .g42-start-attack { grid-column: 1; }
+  .g42-explicit-orders button[data-g4-action="HOLD"],
+  .g42-explicit-orders button[data-g4-action="RETREAT"] { display: inline-flex; align-items: center; justify-content: center; }
+}

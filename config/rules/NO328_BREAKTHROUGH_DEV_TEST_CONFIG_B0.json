@@ -1,0 +1,52 @@
+{
+  "configId": "NO328_BREAKTHROUGH_DEV_TEST_CONFIG_B0",
+  "configVersion": "0.1.0",
+  "status": "DEV_TEST_CONFIG_NOT_FINAL_BALANCE",
+  "fixedStepSeconds": 0.05,
+  "preparationSeconds": 15,
+  "combatSeconds": 150,
+  "ordinaryDamageMultiplier": 0.55,
+  "rallyUses": 1,
+  "pursuit": {
+    "maxSeconds": 2,
+    "maxTicks": 40,
+    "maxDistanceFromOrigin": 77.5
+  },
+  "defenderMinimumAssignmentSeconds": 2,
+  "defenderMinimumAssignmentTicks": 40,
+  "tower": {
+    "maxHp": 960,
+    "baseDamage": 27,
+    "resolvedDamage": 14.85,
+    "attackIntervalSeconds": 1.5,
+    "attackIntervalTicks": 30,
+    "range": 178.25,
+    "projectileFlightSeconds": 0.3,
+    "projectileFlightTicks": 6,
+    "singleTarget": true
+  },
+  "core": {
+    "maxHp": 1440,
+    "canAttack": false
+  },
+  "sourceFields": {
+    "infantrySquadMaxHp": {
+      "path": "src/game/g1/roleDefinitions.ts#G1_ROLE_DEFINITIONS.infantry.maxHp",
+      "value": 240,
+      "formulaMultiplier": 4
+    },
+    "archerSquadBaseDamage": {
+      "path": "src/game/g1/roleDefinitions.ts#G1_ROLE_DEFINITIONS.archer.baseDamage",
+      "value": 27
+    },
+    "archerSquadAttackRange": {
+      "path": "src/game/g1/roleDefinitions.ts#G1_ROLE_DEFINITIONS.archer.attackRange",
+      "value": 155,
+      "formulaMultiplier": 1.15
+    },
+    "ordinaryDamageMultiplier": {
+      "path": "src/game/g4/G4FirstPlayableConfig.ts#G4_PLAYABILITY_TIMING_CANDIDATE_A.combatDamageMultiplier",
+      "value": 0.55
+    }
+  }
+}

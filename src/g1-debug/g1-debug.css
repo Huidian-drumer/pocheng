@@ -1,0 +1,295 @@
+.g1-debug-shell,
+.g1-debug-shell button {
+  font-family: Inter, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+html,
+body:has(.g1-debug-shell) {
+  height: 100%;
+  min-width: 960px;
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #0b1111;
+}
+
+.g1-debug-shell {
+  --g1-blue: #49a8ff;
+  --g1-blue-soft: #bfe6ff;
+  --g1-red: #ee674f;
+  --g1-red-soft: #ffd0c4;
+  --g1-gold: #e7bd62;
+  --g1-ink: #101817;
+  --g1-panel: rgba(15, 25, 24, 0.94);
+  box-sizing: border-box;
+  width: 100%;
+  height: 100vh;
+  min-width: 960px;
+  min-height: 0;
+  padding: 12px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  overflow: hidden;
+  color: #f5f0dc;
+  background:
+    radial-gradient(circle at 50% -20%, rgba(97, 137, 111, 0.3), transparent 45%),
+    linear-gradient(145deg, #17211f, #0b1111 70%);
+}
+
+.g1-debug-shell *,
+.g1-debug-shell *::before,
+.g1-debug-shell *::after {
+  box-sizing: border-box;
+}
+
+.g1-debug-header,
+.g1-debug-footer,
+.g1-debug-panel {
+  border: 1px solid rgba(227, 205, 145, 0.28);
+  border-radius: 10px;
+  background: var(--g1-panel);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.g1-debug-header {
+  min-height: 58px;
+  padding: 8px 14px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.g1-debug-badge {
+  padding: 7px 11px;
+  border: 2px solid #ffd36d;
+  border-radius: 7px;
+  color: #251b0c;
+  background: #f0c762;
+  font-size: 13px;
+  font-weight: 1000;
+  letter-spacing: 0.1em;
+}
+
+.g1-debug-title strong,
+.g1-debug-title small {
+  display: block;
+}
+
+.g1-debug-title strong {
+  font-size: 18px;
+}
+
+.g1-debug-title small {
+  margin-top: 2px;
+  color: #9fb5ae;
+  font-size: 10px;
+}
+
+.g1-debug-clock {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 5px 12px;
+  color: #9eb5ad;
+  font-size: 10px;
+  text-align: right;
+}
+
+.g1-debug-clock b {
+  color: #f6e9c3;
+  font-size: 14px;
+}
+
+.g1-debug-content {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 288px;
+  gap: 10px;
+}
+
+.g1-debug-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 2px solid rgba(182, 202, 171, 0.55);
+  border-radius: 11px;
+  background: #344839;
+}
+
+.g1-debug-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.g1-debug-stage canvas[data-mode="SELECT"] { cursor: pointer; }
+.g1-debug-stage canvas[data-mode="MOVE"] { cursor: crosshair; }
+.g1-debug-stage canvas[data-mode="ATTACK"] { cursor: cell; }
+.g1-debug-stage canvas[data-mode="HOLD"] { cursor: crosshair; }
+.g1-debug-stage canvas[data-mode="RETREAT"] { cursor: progress; }
+
+.g1-debug-stage-label {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  z-index: 2;
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: #ebf5e6;
+  background: rgba(14, 28, 22, 0.75);
+  font-size: 9px;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.g1-debug-panel {
+  min-height: 0;
+  padding: 11px;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 10px;
+  overflow: hidden;
+}
+
+.g1-debug-stat-card {
+  padding: 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.g1-debug-stat-card > span,
+.g1-debug-log-title {
+  display: block;
+  margin-bottom: 6px;
+  color: #9eb4ac;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.g1-debug-stat-card strong {
+  display: block;
+  color: var(--g1-blue-soft);
+  font-size: 15px;
+}
+
+.g1-debug-stat-grid {
+  margin-top: 7px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.g1-debug-stat-grid div {
+  min-width: 0;
+  padding: 6px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.g1-debug-stat-grid small,
+.g1-debug-stat-grid b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.g1-debug-stat-grid small {
+  color: #859a93;
+  font-size: 8px;
+}
+
+.g1-debug-stat-grid b {
+  margin-top: 2px;
+  color: #f1ead4;
+  font-size: 10px;
+}
+
+.g1-debug-result[data-accepted="true"] { color: #92e6b1; }
+.g1-debug-result[data-accepted="false"] { color: #ff9f8b; }
+
+.g1-debug-log {
+  min-height: 0;
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  color: #c8d4cf;
+  background: #09100f;
+  font: 9px/1.55 Consolas, "SFMono-Regular", monospace;
+  white-space: pre-wrap;
+}
+
+.g1-debug-panel > section:last-child {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.g1-debug-footer {
+  min-height: 72px;
+  padding: 9px 12px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(82px, 118px)) minmax(170px, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.g1-debug-footer button {
+  min-height: 43px;
+  padding: 6px 10px;
+  border: 2px solid #637670;
+  border-radius: 8px;
+  color: #e9eee8;
+  background: linear-gradient(#3c4b46, #202b28);
+  font: 900 11px/1 "Segoe UI", "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #070b0a;
+}
+
+.g1-debug-footer button:hover:not(:disabled),
+.g1-debug-footer button.active {
+  border-color: var(--g1-gold);
+  color: #fff0b9;
+  transform: translateY(-2px);
+}
+
+.g1-debug-footer button:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #070b0a;
+}
+
+.g1-debug-footer button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.g1-debug-select-hint {
+  max-width: 260px;
+  color: #9db0aa;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.g1-debug-reset {
+  border-color: #9e675e !important;
+  color: #ffd3c9 !important;
+  background: linear-gradient(#583a35, #2b201e) !important;
+}
+
+@media (max-height: 760px) {
+  .g1-debug-shell { padding: 8px; gap: 7px; }
+  .g1-debug-header { min-height: 50px; }
+  .g1-debug-footer { min-height: 62px; }
+  .g1-debug-footer button { min-height: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g1-debug-shell * { transition: none !important; }
+}

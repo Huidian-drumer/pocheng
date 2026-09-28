@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN" data-phase="attack">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17130f" />
+    <title>破城 · Strategy Defense</title>
+  </head>
+  <body>
+    <main id="game-root" class="game-shell" data-phase="attack" data-status="phase-intro">
+      <header class="battle-hud" aria-label="战斗主信息">
+        <section id="player-objective-panel" class="flag-panel player-flag" aria-label="玩家侧战场状态">
+          <div class="faction-crest" aria-hidden="true">SD</div>
+          <div class="flag-copy">
+            <span id="player-objective-eyebrow">出征入口 · 非战斗目标</span>
+            <strong id="player-objective-name">进攻方大型主营地</strong>
+            <div class="flag-health"><i id="player-flag-meter"></i></div>
+          </div>
+          <b id="player-flag-value">不可被攻击</b>
+        </section>
+
+        <section class="phase-command" aria-label="当前攻防阶段">
+          <span id="phase-index" class="phase-index">第一半场 · 我方进攻</span>
+          <div class="phase-title-row">
+            <i class="phase-emblem" aria-hidden="true"></i>
+            <h1 id="phase-title">进攻阶段</h1>
+            <time id="time-value">01:15</time>
+          </div>
+            <p id="phase-objective">夺取据点、破门登墙并摧毁要塞核心</p>
+        </section>
+
+        <section id="enemy-objective-panel" class="flag-panel enemy-flag" aria-label="敌方侧战场状态">
+          <b id="enemy-flag-value">900 / 900</b>
+          <div class="flag-copy">
+            <span id="enemy-objective-eyebrow">唯一攻坚目标</span>
+            <strong id="enemy-objective-name">要塞核心旗帜</strong>
+            <div class="flag-health"><i id="enemy-flag-meter"></i></div>
+          </div>
+          <button id="restart-button" class="restart-button" type="button" aria-label="重新开始本次攻防测试">
+            <span aria-hidden="true">↻</span>
+            重新开始
+          </button>
+        </section>
+      </header>
+
+      <section class="combat-layout">
+        <aside class="general-rail" aria-label="将领状态">
+          <span class="rail-title">将领</span>
+          <article id="hero-slot-active" class="hero-slot active-hero">
+            <div class="hero-portrait" aria-hidden="true">
+              <span>将</span>
+              <i class="skill-lock">锁</i>
+            </div>
+            <strong>先锋将领</strong>
+            <small id="hero-status">待命 · 可部署</small>
+            <div class="hero-health"><i id="hero-hp-meter"></i></div>
+            <b id="hero-hp-value">520</b>
+          </article>
+          <div class="hero-slot locked"><span>Ⅱ</span><i>锁定</i></div>
+          <div class="hero-slot locked"><span>Ⅲ</span><i>锁定</i></div>
+          <div class="hero-slot locked"><span>Ⅳ</span><i>锁定</i></div>
+          <div class="hero-slot locked"><span>Ⅴ</span><i>锁定</i></div>
+        </aside>
+
+        <section class="battle-panel" aria-label="MAP-01 山口要塞战场">
+          <div class="canvas-frame">
+            <canvas id="battle-canvas" width="1200" height="675" aria-label="Strategy Defense MAP-01 山口要塞战场"></canvas>
+            <div id="preparation-banner" class="preparation-banner" role="status"></div>
+            <div class="camera-controls" aria-label="战术镜头">
+              <button id="camera-home-button" type="button">⌂ 返回主场</button>
+              <span id="camera-hint">拖动平移 · 滚轮缩放 · 双击单位聚焦</span>
+            </div>
+            <section id="strongpoint-strip" class="strongpoint-strip" aria-label="据点状态">
+              <span data-strongpoint="A">A</span><span data-strongpoint="B">B</span><span data-strongpoint="C">C</span><span data-strongpoint="D">D</span>
+            </section>
+            <section id="gate-panel" class="gate-panel" aria-label="主城门控制">
+              <div><small>主城门</small><strong id="gate-status">CLOSED</strong><b id="gate-hp">1400 / 1400</b></div>
+              <button type="button" data-gate-action="open">开门</button>
+              <button type="button" data-gate-action="close">关门</button>
+              <button type="button" data-gate-action="emergency-close" class="danger">紧急封门</button>
+              <button type="button" data-gate-action="repair">修复</button>
+            </section>
+            <section id="siege-tray" class="siege-tray" aria-label="攻城器械">
+              <span>攻城器械</span>
+              <button type="button" data-siege-type="ram"><b>4</b><strong>冲车</strong><small>中央破门</small></button>
+              <button type="button" data-siege-type="ladder"><b>3</b><strong>攻城梯</strong><small>公开登墙点</small></button>
+            </section>
+            <section id="fortification-tray" class="fortification-tray" aria-label="防守工事牌组">
+              <div class="fortification-heading">
+                <span>阵地构筑</span>
+                <strong>工事 <b id="fortification-count">0 / 3</b></strong>
+                <small>移动预览 · 点击放置 · 再点已放置工事撤回</small>
+              </div>
+              <button class="fortification-card cover" type="button" data-fortification-type="cover">
+                <span class="fortification-icon" aria-hidden="true">盾</span>
+                <span><strong>弓盾掩体</strong><small>保护步弓单位 · 300 HP</small></span>
+                <i data-fortification-state></i>
+              </button>
+              <button class="fortification-card stakes" type="button" data-fortification-type="stakes">
+                <span class="fortification-icon" aria-hidden="true">棘</span>
+                <span><strong>拒马桩</strong><small>迟滞骑兵冲击 · 240 HP</small></span>
+                <i data-fortification-state></i>
+              </button>
+              <button class="fortification-card barricade" type="button" data-fortification-type="barricade">
+                <span class="fortification-icon" aria-hidden="true">障</span>
+                <span><strong>路障</strong><small>封锁通路改道 · 360 HP</small></span>
+                <i data-fortification-state></i>
+              </button>
+            </section>
+            <div class="battle-corner-info">
+              <span>MAP-01 · 山口要塞</span>
+              <b id="unit-count">我军 0 · 敌军 0</b>
+            </div>
+            <div id="phase-overlay" class="phase-overlay" aria-hidden="false">
+              <div class="phase-overlay-card">
+                <i class="overlay-emblem" aria-hidden="true"></i>
+                <span id="overlay-subtitle">你是进攻方</span>
+                <strong id="overlay-title">进攻阶段</strong>
+                <p id="overlay-summary">部署 · 选路 · 突破</p>
+              </div>
+            </div>
+          </div>
+          <div id="feedback" class="feedback info" role="status">准备进攻：突破多层防线并摧毁要塞核心。</div>
+        </section>
+
+        <aside class="tactical-rail" aria-label="战术能力">
+          <span class="rail-title">战术</span>
+          <button class="ability-slot locked" type="button" disabled title="WEB-G1 未开放">
+            <span aria-hidden="true">⌁</span><strong>战术</strong><small>未开放</small>
+          </button>
+          <button class="ability-slot locked" type="button" disabled title="WEB-G1 未开放">
+            <span aria-hidden="true">✦</span><strong>特殊</strong><small>未开放</small>
+          </button>
+          <div class="mission-seal">
+            <span>当前任务</span>
+            <b class="attack-copy">攻破要塞</b>
+            <b class="defense-copy">守住核心</b>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="command-deck" aria-label="部署与军令">
+        <section class="command-resource" aria-label="军令资源">
+          <div class="resource-heading">
+            <span class="resource-gem" aria-hidden="true">◆</span>
+            <div><small>战场资源</small><strong>军令</strong></div>
+            <b id="command-value">5.0 / 10</b>
+          </div>
+          <div class="command-slots" aria-hidden="true">
+            <i data-command-slot></i><i data-command-slot></i><i data-command-slot></i><i data-command-slot></i><i data-command-slot></i>
+            <i data-command-slot></i><i data-command-slot></i><i data-command-slot></i><i data-command-slot></i><i data-command-slot></i>
+          </div>
+        </section>
+
+        <div id="unit-cards" class="unit-cards" aria-label="可部署单位卡牌">
+          <button class="unit-card infantry" type="button" data-unit-type="infantry">
+            <span class="card-cost">2</span>
+            <span class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M18 12h28v23c0 10-6 16-14 20-8-4-14-10-14-20V12Z"/><path d="m39 15 8 8-22 22-8 1 1-8 21-23Z"/></svg>
+            </span>
+            <span class="card-copy"><strong>步兵</strong><small>盾阵近战</small></span>
+            <span class="card-reserve">储备 <b data-card-reserve>∞</b></span>
+            <span class="card-state" data-card-state></span>
+          </button>
+          <button class="unit-card archer" type="button" data-unit-type="archer">
+            <span class="card-cost">3</span>
+            <span class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M20 10c22 6 28 29 9 44M20 10c5 15 7 29 9 44M12 32h41M45 25l9 7-9 7"/></svg>
+            </span>
+            <span class="card-copy"><strong>弓兵</strong><small>远程压制</small></span>
+            <span class="card-reserve">储备 <b data-card-reserve>∞</b></span>
+            <span class="card-state" data-card-state></span>
+          </button>
+          <button class="unit-card cavalry" type="button" data-unit-type="cavalry">
+            <span class="card-cost">3</span>
+            <span class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M13 46 20 18l18-9 13 13-7 29H27l-14-5Z"/><path d="m22 23 16 9 12-8M29 51l-3 8M42 51l5 8"/></svg>
+            </span>
+            <span class="card-copy"><strong>轻骑兵</strong><small>高速突进</small></span>
+            <span class="card-reserve">储备 <b data-card-reserve>∞</b></span>
+            <span class="card-state" data-card-state></span>
+          </button>
+          <button class="unit-card general" type="button" data-unit-type="general">
+            <span class="card-cost">4</span>
+            <span class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="m13 21 10 8 9-17 9 17 10-8-4 29H17l-4-29Z"/><path d="M20 38h24M24 50v7M40 50v7"/></svg>
+            </span>
+            <span class="card-copy"><strong>先锋将领</strong><small>本半场唯一</small></span>
+            <span class="card-reserve">储备 <b data-card-reserve>1 / 1</b></span>
+            <span class="card-state" data-card-state></span>
+          </button>
+        </div>
+
+        <section class="order-status" aria-label="当前操作">
+          <small>当前命令</small>
+          <strong id="interaction-mode">选择部队，主动推进</strong>
+          <span>点击卡牌部署 · 点击单位选择 · 拖动/滚轮控制镜头</span>
+        </section>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
