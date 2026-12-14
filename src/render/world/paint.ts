@@ -118,3 +118,4 @@ export function drawIsoBox(
     context.stroke();
   }
 }
+

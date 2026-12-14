@@ -95,3 +95,4 @@ export function objectiveOwner(
 ): 'BLUE' | 'RED' {
   return snapshot.objectives.find((objective) => objective.id === id)?.owner ?? 'RED';
 }
+

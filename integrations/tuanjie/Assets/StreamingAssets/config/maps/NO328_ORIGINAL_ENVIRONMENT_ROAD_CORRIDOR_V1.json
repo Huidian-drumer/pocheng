@@ -1,0 +1,3985 @@
+{
+  "schemaVersion": 1,
+  "contractId": "NO328_ORIGINAL_ENVIRONMENT_ROAD_CORRIDOR_V1",
+  "contractVersion": "1.1.0",
+  "contractHash": "sha256:5c3c597db5afd79e0c557dd77f11f305f1f7d44bc4322a390b7fae6f232cd967",
+  "sourceScenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+  "sourceSceneHash": "sha256:e0fff7115bb62098f032f05e61ab26918142e0833704c9d14427bb2c851c2039",
+  "protectedScenePath": "Assets/StrategyDefense/NO328OriginalRestore/Generated/Scenes/NO328_PRODUCTION_CLEAN_RUNTIME.unity",
+  "protectedSceneHash": "sha256:ec12c964065556a9a4f53955352d1a12ba1e9e95bf84f51baeb93ae7fd4dabea",
+  "canonicalMapPath": "config/maps/MAP01_FRONTIER_VILLAGE_NO328_RUSH_RIVER_V1.json",
+  "canonicalMapHash": "sha256:0bf3b2c1e2d7cc2b3faa8fe8939f998d88a35e228d1d4d9999b33175a93db28f",
+  "coordinateMapping": {
+    "gameplayOrigin": {
+      "x": 0,
+      "y": 0
+    },
+    "worldOrigin": {
+      "x": -88.13,
+      "y": 0,
+      "z": 28
+    },
+    "gameXWorldAxis": {
+      "x": 1,
+      "y": 0,
+      "z": 0
+    },
+    "gameYWorldAxis": {
+      "x": 0,
+      "y": 0,
+      "z": -1
+    },
+    "worldUnitsPerGameplayUnit": 0.1,
+    "north": "NEGATIVE_GAME_Y"
+  },
+  "navigationPolicy": {
+    "sampleSpacing": 2,
+    "groundClearance": 13,
+    "requiredNodeTolerance": 4,
+    "shortcutPolicy": "CORRIDOR_AND_NAVIGATION_VALIDATED_ONLY",
+    "offCorridorPolicy": "REJECT",
+    "bridgeCrossingPolicy": "DECK_POLYGON_REQUIRED",
+    "postCombatPolicy": "RETURN_TO_ASSIGNED_ROUTE"
+  },
+  "structureFootprints": [
+    {
+      "id": "ATTACKER_BARRACKS",
+      "kind": "BARRACKS_RENDERER_AABB",
+      "polygon": [
+        {
+          "x": 992.64285,
+          "y": 197.67324
+        },
+        {
+          "x": 1077.04459,
+          "y": 197.67324
+        },
+        {
+          "x": 1077.04459,
+          "y": 283.30977
+        },
+        {
+          "x": 992.64285,
+          "y": 283.30977
+        }
+      ],
+      "sourceHierarchyPath": "Towers/TB_Barracks_Lvl3",
+      "sourceObjectName": "TB_Barracks_Lvl3"
+    },
+    {
+      "id": "DEFENDER_CORE_BARRACKS",
+      "kind": "BARRACKS_RENDERER_AABB",
+      "polygon": [
+        {
+          "x": 303.17706,
+          "y": 965.69893
+        },
+        {
+          "x": 396.82284,
+          "y": 965.69893
+        },
+        {
+          "x": 396.82284,
+          "y": 1054.30107
+        },
+        {
+          "x": 303.17706,
+          "y": 1054.30107
+        }
+      ],
+      "sourceHierarchyPath": "Towers/TB_Barracks_Lvl4B",
+      "sourceObjectName": "TB_Barracks_Lvl4B"
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "ATTACKER_EXIT",
+      "kind": "ATTACKER_EXIT",
+      "point": {
+        "x": 1035,
+        "y": 300
+      },
+      "accessPolygon": [
+        {
+          "x": 1032,
+          "y": 296
+        },
+        {
+          "x": 1038,
+          "y": 296
+        },
+        {
+          "x": 1038,
+          "y": 304
+        },
+        {
+          "x": 1032,
+          "y": 304
+        }
+      ],
+      "relatedStructureId": "ATTACKER_BARRACKS",
+      "mustBeOutsideRelatedFootprint": true,
+      "sourceHierarchyPath": "Towers/TB_Barracks_Lvl3 + Ground/TB_Env_GroundCC (21)",
+      "sourceObjectName": "South door exterior; shield-safe exit center"
+    },
+    {
+      "id": "CORE_APPROACH",
+      "kind": "DEFENDER_CORE_APPROACH",
+      "point": {
+        "x": 361.3,
+        "y": 930
+      },
+      "accessPolygon": [
+        {
+          "x": 346.3,
+          "y": 915
+        },
+        {
+          "x": 376.3,
+          "y": 915
+        },
+        {
+          "x": 376.3,
+          "y": 945
+        },
+        {
+          "x": 346.3,
+          "y": 945
+        }
+      ],
+      "relatedStructureId": "DEFENDER_CORE_BARRACKS",
+      "mustBeOutsideRelatedFootprint": true,
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (9) -> Towers/TB_Barracks_Lvl4B",
+      "sourceObjectName": "North forecourt legal approach; not building center"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "BLUE_N00",
+      "routeId": "BLUE",
+      "point": {
+        "x": 1035,
+        "y": 300
+      },
+      "kind": "BASE_EXIT",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Towers/TB_Barracks_Lvl3 + Ground/TB_Env_GroundCC (21)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "BLUE_N01",
+      "routeId": "BLUE",
+      "point": {
+        "x": 1035,
+        "y": 324.75
+      },
+      "kind": "ROAD_JOIN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Towers/TB_Barracks_Lvl3 + Ground/TB_Env_GroundCC (21)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "BLUE_N02",
+      "routeId": "BLUE",
+      "point": {
+        "x": 1035,
+        "y": 350
+      },
+      "kind": "ROAD_JOIN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (21), Ground/TB_Env_GroundCC (19)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "BLUE_N03",
+      "routeId": "BLUE",
+      "point": {
+        "x": 950,
+        "y": 350
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (21), Ground/TB_Env_GroundCC (19)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N04",
+      "routeId": "BLUE",
+      "point": {
+        "x": 900.0034,
+        "y": 350
+      },
+      "kind": "BRIDGE_ENTRY",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Structures/TB_Str_Bridge (2)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N05",
+      "routeId": "BLUE",
+      "point": {
+        "x": 850.0034,
+        "y": 350
+      },
+      "kind": "ROAD_TURN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Structures/TB_Str_Bridge (2)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "BLUE_N06",
+      "routeId": "BLUE",
+      "point": {
+        "x": 800.0034,
+        "y": 350
+      },
+      "kind": "BRIDGE_EXIT",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (18), Ground/TB_Env_GroundCC (17), Ground/TB_Env_GroundCC (16), Ground/TB_Env_GroundDB (1), Ground/TB_Env_GroundCC (14)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N07",
+      "routeId": "BLUE",
+      "point": {
+        "x": 750,
+        "y": 350
+      },
+      "kind": "ROAD_TURN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (18), Ground/TB_Env_GroundCC (17), Ground/TB_Env_GroundCC (16), Ground/TB_Env_GroundDB (1), Ground/TB_Env_GroundCC (14)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "BLUE_N08",
+      "routeId": "BLUE",
+      "point": {
+        "x": 650,
+        "y": 350
+      },
+      "kind": "ROAD_TURN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (18), Ground/TB_Env_GroundCC (17), Ground/TB_Env_GroundCC (16), Ground/TB_Env_GroundDB (1), Ground/TB_Env_GroundCC (14)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "BLUE_N09",
+      "routeId": "BLUE",
+      "point": {
+        "x": 550,
+        "y": 350
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (18), Ground/TB_Env_GroundCC (17), Ground/TB_Env_GroundCC (16), Ground/TB_Env_GroundDB (1), Ground/TB_Env_GroundCC (14)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N10",
+      "routeId": "BLUE",
+      "point": {
+        "x": 450,
+        "y": 350
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (18), Ground/TB_Env_GroundCC (17), Ground/TB_Env_GroundCC (16), Ground/TB_Env_GroundDB (1), Ground/TB_Env_GroundCC (14)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N11",
+      "routeId": "BLUE",
+      "point": {
+        "x": 350,
+        "y": 350
+      },
+      "kind": "ROAD_TURN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (18), Ground/TB_Env_GroundCC (17), Ground/TB_Env_GroundCC (16), Ground/TB_Env_GroundDB (1), Ground/TB_Env_GroundCC (14)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "BLUE_N12",
+      "routeId": "BLUE",
+      "point": {
+        "x": 300,
+        "y": 350
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDA (13)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N13",
+      "routeId": "BLUE",
+      "point": {
+        "x": 278.125,
+        "y": 353.125
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDA (13)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N14",
+      "routeId": "BLUE",
+      "point": {
+        "x": 262.5,
+        "y": 362.5
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDA (13)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N15",
+      "routeId": "BLUE",
+      "point": {
+        "x": 253.125,
+        "y": 378.125
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDA (13)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N16",
+      "routeId": "BLUE",
+      "point": {
+        "x": 250,
+        "y": 400
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (25), Ground/TB_Env_GroundDB (7), Ground/TB_Env_GroundCC (26), Ground/TB_Env_GroundCC (27)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N17",
+      "routeId": "BLUE",
+      "point": {
+        "x": 250,
+        "y": 450
+      },
+      "kind": "ROAD_TURN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (25), Ground/TB_Env_GroundDB (7), Ground/TB_Env_GroundCC (26), Ground/TB_Env_GroundCC (27)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "BLUE_N18",
+      "routeId": "BLUE",
+      "point": {
+        "x": 250,
+        "y": 550
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (25), Ground/TB_Env_GroundDB (7), Ground/TB_Env_GroundCC (26), Ground/TB_Env_GroundCC (27)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N19",
+      "routeId": "BLUE",
+      "point": {
+        "x": 250,
+        "y": 650
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (25), Ground/TB_Env_GroundDB (7), Ground/TB_Env_GroundCC (26), Ground/TB_Env_GroundCC (27)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N20",
+      "routeId": "BLUE",
+      "point": {
+        "x": 250,
+        "y": 750
+      },
+      "kind": "ROAD_TURN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (25), Ground/TB_Env_GroundDB (7), Ground/TB_Env_GroundCC (26), Ground/TB_Env_GroundCC (27)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "BLUE_N21",
+      "routeId": "BLUE",
+      "point": {
+        "x": 250,
+        "y": 800
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDA (4)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N22",
+      "routeId": "BLUE",
+      "point": {
+        "x": 253.125,
+        "y": 821.875
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDA (4)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N23",
+      "routeId": "BLUE",
+      "point": {
+        "x": 262.5,
+        "y": 837.5
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDA (4)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N24",
+      "routeId": "BLUE",
+      "point": {
+        "x": 278.125,
+        "y": 846.875
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDA (4)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N25",
+      "routeId": "BLUE",
+      "point": {
+        "x": 300,
+        "y": 850
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (9)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N26",
+      "routeId": "BLUE",
+      "point": {
+        "x": 350,
+        "y": 850
+      },
+      "kind": "DEFENDER_ENTRY",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (9) -> Towers/TB_Barracks_Lvl4B",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N27",
+      "routeId": "BLUE",
+      "point": {
+        "x": 350,
+        "y": 875.25
+      },
+      "kind": "DEFENDER_ENTRY",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (9) -> Towers/TB_Barracks_Lvl4B",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N28",
+      "routeId": "BLUE",
+      "point": {
+        "x": 356.3,
+        "y": 905
+      },
+      "kind": "DEFENDER_ENTRY",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (9) -> Towers/TB_Barracks_Lvl4B",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "BLUE_N29",
+      "routeId": "BLUE",
+      "point": {
+        "x": 361.3,
+        "y": 930
+      },
+      "kind": "CORE_APPROACH",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (9) -> Towers/TB_Barracks_Lvl4B",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "YELLOW_N00",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1035,
+        "y": 300
+      },
+      "kind": "BASE_EXIT",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Towers/TB_Barracks_Lvl3 + Ground/TB_Env_GroundCC (21)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "YELLOW_N01",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1035,
+        "y": 324.75
+      },
+      "kind": "ROAD_JOIN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Towers/TB_Barracks_Lvl3 + Ground/TB_Env_GroundCC (21)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "YELLOW_N02",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1035,
+        "y": 350
+      },
+      "kind": "ROAD_JOIN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (21)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "YELLOW_N03",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1100,
+        "y": 350
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDB (4)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N04",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1121.875,
+        "y": 353.125
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDB (4)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N05",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1137.5,
+        "y": 362.5
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDB (4)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N06",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1146.875,
+        "y": 378.125
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDB (4)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N07",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1150,
+        "y": 400
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (22), Ground/TB_Env_GroundCC (20)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N08",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1150,
+        "y": 450
+      },
+      "kind": "ROAD_TURN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (22), Ground/TB_Env_GroundCC (20)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "YELLOW_N09",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1150,
+        "y": 550
+      },
+      "kind": "ROAD_TURN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (22), Ground/TB_Env_GroundCC (20)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "YELLOW_N10",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1150,
+        "y": 600
+      },
+      "kind": "ROAD_TURN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundEA (3), Ground/TB_Env_GroundEB (2)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "YELLOW_N11",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1125,
+        "y": 625
+      },
+      "kind": "ROAD_TURN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundEA (3), Ground/TB_Env_GroundEB (2)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "YELLOW_N12",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1100,
+        "y": 650
+      },
+      "kind": "ROAD_TURN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundEA (3), Ground/TB_Env_GroundEB (2)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "YELLOW_N13",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1050,
+        "y": 700
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDB (5)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N14",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1046.875,
+        "y": 721.875
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDB (5)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N15",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1037.5,
+        "y": 737.5
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDB (5)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N16",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1021.875,
+        "y": 746.875
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDB (5)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N17",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 1000,
+        "y": 750
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (13)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N18",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 950,
+        "y": 750
+      },
+      "kind": "ROAD_TURN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (13)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "YELLOW_N19",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 900.0034,
+        "y": 755
+      },
+      "kind": "BRIDGE_ENTRY",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Structures/TB_Str_Bridge (1)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N20",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 850.0034,
+        "y": 755
+      },
+      "kind": "ROAD_TURN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Structures/TB_Str_Bridge (1)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "YELLOW_N21",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 800.0034,
+        "y": 755
+      },
+      "kind": "BRIDGE_EXIT",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (11)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N22",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 750,
+        "y": 750
+      },
+      "kind": "ROAD_TURN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (11)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "YELLOW_N23",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 700,
+        "y": 750
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDA (6)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N24",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 678.125,
+        "y": 753.125
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDA (6)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N25",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 662.5,
+        "y": 762.5
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDA (6)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N26",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 653.125,
+        "y": 778.125
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDA (6)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N27",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 650,
+        "y": 800
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDB (6)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N28",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 646.875,
+        "y": 821.875
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDB (6)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N29",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 637.5,
+        "y": 837.5
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDB (6)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N30",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 621.875,
+        "y": 846.875
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundDB (6)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N31",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 600,
+        "y": 850
+      },
+      "kind": "ROAD_JUNCTION",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (10), Ground/TB_Env_GroundCC (9)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N32",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 550,
+        "y": 850
+      },
+      "kind": "ROAD_TURN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (10), Ground/TB_Env_GroundCC (9)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "YELLOW_N33",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 450,
+        "y": 850
+      },
+      "kind": "ROAD_TURN",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (10), Ground/TB_Env_GroundCC (9)",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    },
+    {
+      "id": "YELLOW_N34",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 350,
+        "y": 850
+      },
+      "kind": "DEFENDER_ENTRY",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (9) -> Towers/TB_Barracks_Lvl4B",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N35",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 350,
+        "y": 875.25
+      },
+      "kind": "DEFENDER_ENTRY",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (9) -> Towers/TB_Barracks_Lvl4B",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N36",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 356.3,
+        "y": 905
+      },
+      "kind": "DEFENDER_ENTRY",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (9) -> Towers/TB_Barracks_Lvl4B",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required hard portal; no shortcut may remove this node."
+      }
+    },
+    {
+      "id": "YELLOW_N37",
+      "routeId": "YELLOW",
+      "point": {
+        "x": 361.3,
+        "y": 930
+      },
+      "kind": "CORE_APPROACH",
+      "source": {
+        "scenePath": "Assets/TARBO-TowerDefensePack/Demo/Tarbo Rush_River.unity",
+        "hierarchyPath": "Ground/TB_Env_GroundCC (9) -> Towers/TB_Barracks_Lvl4B",
+        "measurement": "LOCAL_3D_SCENE_WORLD_XZ_AND_SOURCE_MESH_TO_GAMEPLAY_MAPPING",
+        "note": "Required ordered route node; measured from local scene, never from screenshot pixels."
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": "BLUE",
+      "label": "蓝线：北侧主道路—Bridge (2)—西侧道路—核心北侧前院",
+      "status": "VALID",
+      "invalidReason": "",
+      "tacticalRole": "MAIN_ROAD_PRESSURE",
+      "startEndpointId": "ATTACKER_EXIT",
+      "goalEndpointId": "CORE_APPROACH",
+      "orderedSegmentIds": [
+        "BLUE_S00",
+        "BLUE_S01",
+        "BLUE_S02",
+        "BLUE_S03",
+        "BLUE_S04",
+        "BLUE_S05",
+        "BLUE_S06",
+        "BLUE_S07",
+        "BLUE_S08",
+        "BLUE_S09",
+        "BLUE_S10",
+        "BLUE_S11",
+        "BLUE_S12",
+        "BLUE_S13",
+        "BLUE_S14",
+        "BLUE_S15",
+        "BLUE_S16",
+        "BLUE_S17",
+        "BLUE_S18",
+        "BLUE_S19",
+        "BLUE_S20",
+        "BLUE_S21",
+        "BLUE_S22",
+        "BLUE_S23",
+        "BLUE_S24",
+        "BLUE_S25",
+        "BLUE_S26",
+        "BLUE_S27",
+        "BLUE_S28"
+      ],
+      "requiredNodeIds": [
+        "BLUE_N00",
+        "BLUE_N01",
+        "BLUE_N02",
+        "BLUE_N03",
+        "BLUE_N04",
+        "BLUE_N05",
+        "BLUE_N06",
+        "BLUE_N07",
+        "BLUE_N08",
+        "BLUE_N09",
+        "BLUE_N10",
+        "BLUE_N11",
+        "BLUE_N12",
+        "BLUE_N13",
+        "BLUE_N14",
+        "BLUE_N15",
+        "BLUE_N16",
+        "BLUE_N17",
+        "BLUE_N18",
+        "BLUE_N19",
+        "BLUE_N20",
+        "BLUE_N21",
+        "BLUE_N22",
+        "BLUE_N23",
+        "BLUE_N24",
+        "BLUE_N25",
+        "BLUE_N26",
+        "BLUE_N27",
+        "BLUE_N28",
+        "BLUE_N29"
+      ]
+    },
+    {
+      "id": "YELLOW",
+      "label": "黄线：东侧道路—Bridge (1)—南侧道路—核心北侧前院",
+      "status": "VALID",
+      "invalidReason": "",
+      "tacticalRole": "FLANK_ROAD_APPROACH",
+      "startEndpointId": "ATTACKER_EXIT",
+      "goalEndpointId": "CORE_APPROACH",
+      "orderedSegmentIds": [
+        "YELLOW_S00",
+        "YELLOW_S01",
+        "YELLOW_S02",
+        "YELLOW_S03",
+        "YELLOW_S04",
+        "YELLOW_S05",
+        "YELLOW_S06",
+        "YELLOW_S07",
+        "YELLOW_S08",
+        "YELLOW_S09",
+        "YELLOW_S10",
+        "YELLOW_S11",
+        "YELLOW_S12",
+        "YELLOW_S13",
+        "YELLOW_S14",
+        "YELLOW_S15",
+        "YELLOW_S16",
+        "YELLOW_S17",
+        "YELLOW_S18",
+        "YELLOW_S19",
+        "YELLOW_S20",
+        "YELLOW_S21",
+        "YELLOW_S22",
+        "YELLOW_S23",
+        "YELLOW_S24",
+        "YELLOW_S25",
+        "YELLOW_S26",
+        "YELLOW_S27",
+        "YELLOW_S28",
+        "YELLOW_S29",
+        "YELLOW_S30",
+        "YELLOW_S31",
+        "YELLOW_S32",
+        "YELLOW_S33",
+        "YELLOW_S34",
+        "YELLOW_S35",
+        "YELLOW_S36"
+      ],
+      "requiredNodeIds": [
+        "YELLOW_N00",
+        "YELLOW_N01",
+        "YELLOW_N02",
+        "YELLOW_N03",
+        "YELLOW_N04",
+        "YELLOW_N05",
+        "YELLOW_N06",
+        "YELLOW_N07",
+        "YELLOW_N08",
+        "YELLOW_N09",
+        "YELLOW_N10",
+        "YELLOW_N11",
+        "YELLOW_N12",
+        "YELLOW_N13",
+        "YELLOW_N14",
+        "YELLOW_N15",
+        "YELLOW_N16",
+        "YELLOW_N17",
+        "YELLOW_N18",
+        "YELLOW_N19",
+        "YELLOW_N20",
+        "YELLOW_N21",
+        "YELLOW_N22",
+        "YELLOW_N23",
+        "YELLOW_N24",
+        "YELLOW_N25",
+        "YELLOW_N26",
+        "YELLOW_N27",
+        "YELLOW_N28",
+        "YELLOW_N29",
+        "YELLOW_N30",
+        "YELLOW_N31",
+        "YELLOW_N32",
+        "YELLOW_N33",
+        "YELLOW_N34",
+        "YELLOW_N35",
+        "YELLOW_N36",
+        "YELLOW_N37"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "BLUE_S00",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N00",
+      "toNodeId": "BLUE_N01",
+      "kind": "BASE_EXIT_CONNECTOR",
+      "centerlinePoints": [
+        {
+          "x": 1035,
+          "y": 300
+        },
+        {
+          "x": 1035,
+          "y": 324.75
+        }
+      ],
+      "halfWidth": 3,
+      "corridorPolygon": [
+        {
+          "x": 1032,
+          "y": 300
+        },
+        {
+          "x": 1032,
+          "y": 324.75
+        },
+        {
+          "x": 1038,
+          "y": 324.75
+        },
+        {
+          "x": 1038,
+          "y": 300
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Towers/TB_Barracks_Lvl3 + Ground/TB_Env_GroundCC (21)",
+      "sourceObjectName": "TB_Barracks_Lvl3 south door / TB_Env_GroundCC (21)"
+    },
+    {
+      "id": "BLUE_S01",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N01",
+      "toNodeId": "BLUE_N02",
+      "kind": "BASE_EXIT_CONNECTOR",
+      "centerlinePoints": [
+        {
+          "x": 1035,
+          "y": 324.75
+        },
+        {
+          "x": 1035,
+          "y": 350
+        }
+      ],
+      "halfWidth": 3,
+      "corridorPolygon": [
+        {
+          "x": 1032,
+          "y": 324.75
+        },
+        {
+          "x": 1032,
+          "y": 350
+        },
+        {
+          "x": 1038,
+          "y": 350
+        },
+        {
+          "x": 1038,
+          "y": 324.75
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Towers/TB_Barracks_Lvl3 + Ground/TB_Env_GroundCC (21)",
+      "sourceObjectName": "TB_Barracks_Lvl3 south door / TB_Env_GroundCC (21)"
+    },
+    {
+      "id": "BLUE_S02",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N02",
+      "toNodeId": "BLUE_N03",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 1035,
+          "y": 350
+        },
+        {
+          "x": 950,
+          "y": 350
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 1035,
+          "y": 324.75
+        },
+        {
+          "x": 950,
+          "y": 324.75
+        },
+        {
+          "x": 950,
+          "y": 375.25
+        },
+        {
+          "x": 1035,
+          "y": 375.25
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (21), Ground/TB_Env_GroundCC (19)",
+      "sourceObjectName": "TB_Env_GroundCC authored road tiles"
+    },
+    {
+      "id": "BLUE_S03",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N03",
+      "toNodeId": "BLUE_N04",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 950,
+          "y": 350
+        },
+        {
+          "x": 900.0034,
+          "y": 350
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 950,
+          "y": 324.75
+        },
+        {
+          "x": 900.0034,
+          "y": 324.75
+        },
+        {
+          "x": 900.0034,
+          "y": 375.25
+        },
+        {
+          "x": 950,
+          "y": 375.25
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (21), Ground/TB_Env_GroundCC (19)",
+      "sourceObjectName": "TB_Env_GroundCC authored road tiles"
+    },
+    {
+      "id": "BLUE_S04",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N04",
+      "toNodeId": "BLUE_N05",
+      "kind": "BRIDGE",
+      "centerlinePoints": [
+        {
+          "x": 900.0034,
+          "y": 350
+        },
+        {
+          "x": 850.0034,
+          "y": 350
+        }
+      ],
+      "halfWidth": 3.5,
+      "corridorPolygon": [
+        {
+          "x": 800.0034,
+          "y": 353.96
+        },
+        {
+          "x": 900.0034,
+          "y": 353.96
+        },
+        {
+          "x": 900.0034,
+          "y": 346.04
+        },
+        {
+          "x": 800.0034,
+          "y": 346.04
+        }
+      ],
+      "deckPolygon": [
+        {
+          "x": 800.0034,
+          "y": 366.96
+        },
+        {
+          "x": 900.0034,
+          "y": 366.96
+        },
+        {
+          "x": 900.0034,
+          "y": 333.04
+        },
+        {
+          "x": 800.0034,
+          "y": 333.04
+        }
+      ],
+      "sourceHierarchyPath": "Structures/TB_Str_Bridge (2)",
+      "sourceObjectName": "TB_Str_Bridge (2)"
+    },
+    {
+      "id": "BLUE_S05",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N05",
+      "toNodeId": "BLUE_N06",
+      "kind": "BRIDGE",
+      "centerlinePoints": [
+        {
+          "x": 850.0034,
+          "y": 350
+        },
+        {
+          "x": 800.0034,
+          "y": 350
+        }
+      ],
+      "halfWidth": 3.5,
+      "corridorPolygon": [
+        {
+          "x": 800.0034,
+          "y": 353.96
+        },
+        {
+          "x": 900.0034,
+          "y": 353.96
+        },
+        {
+          "x": 900.0034,
+          "y": 346.04
+        },
+        {
+          "x": 800.0034,
+          "y": 346.04
+        }
+      ],
+      "deckPolygon": [
+        {
+          "x": 800.0034,
+          "y": 366.96
+        },
+        {
+          "x": 900.0034,
+          "y": 366.96
+        },
+        {
+          "x": 900.0034,
+          "y": 333.04
+        },
+        {
+          "x": 800.0034,
+          "y": 333.04
+        }
+      ],
+      "sourceHierarchyPath": "Structures/TB_Str_Bridge (2)",
+      "sourceObjectName": "TB_Str_Bridge (2)"
+    },
+    {
+      "id": "BLUE_S06",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N06",
+      "toNodeId": "BLUE_N07",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 800.0034,
+          "y": 350
+        },
+        {
+          "x": 750,
+          "y": 350
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 800.0034,
+          "y": 324.75
+        },
+        {
+          "x": 750,
+          "y": 324.75
+        },
+        {
+          "x": 750,
+          "y": 375.25
+        },
+        {
+          "x": 800.0034,
+          "y": 375.25
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (18), Ground/TB_Env_GroundCC (17), Ground/TB_Env_GroundCC (16), Ground/TB_Env_GroundDB (1), Ground/TB_Env_GroundCC (14)",
+      "sourceObjectName": "Authored north/west road chain"
+    },
+    {
+      "id": "BLUE_S07",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N07",
+      "toNodeId": "BLUE_N08",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 750,
+          "y": 350
+        },
+        {
+          "x": 650,
+          "y": 350
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 750,
+          "y": 324.75
+        },
+        {
+          "x": 650,
+          "y": 324.75
+        },
+        {
+          "x": 650,
+          "y": 375.25
+        },
+        {
+          "x": 750,
+          "y": 375.25
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (18), Ground/TB_Env_GroundCC (17), Ground/TB_Env_GroundCC (16), Ground/TB_Env_GroundDB (1), Ground/TB_Env_GroundCC (14)",
+      "sourceObjectName": "Authored north/west road chain"
+    },
+    {
+      "id": "BLUE_S08",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N08",
+      "toNodeId": "BLUE_N09",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 650,
+          "y": 350
+        },
+        {
+          "x": 550,
+          "y": 350
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 650,
+          "y": 324.75
+        },
+        {
+          "x": 550,
+          "y": 324.75
+        },
+        {
+          "x": 550,
+          "y": 375.25
+        },
+        {
+          "x": 650,
+          "y": 375.25
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (18), Ground/TB_Env_GroundCC (17), Ground/TB_Env_GroundCC (16), Ground/TB_Env_GroundDB (1), Ground/TB_Env_GroundCC (14)",
+      "sourceObjectName": "Authored north/west road chain"
+    },
+    {
+      "id": "BLUE_S09",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N09",
+      "toNodeId": "BLUE_N10",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 550,
+          "y": 350
+        },
+        {
+          "x": 450,
+          "y": 350
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 550,
+          "y": 324.75
+        },
+        {
+          "x": 450,
+          "y": 324.75
+        },
+        {
+          "x": 450,
+          "y": 375.25
+        },
+        {
+          "x": 550,
+          "y": 375.25
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (18), Ground/TB_Env_GroundCC (17), Ground/TB_Env_GroundCC (16), Ground/TB_Env_GroundDB (1), Ground/TB_Env_GroundCC (14)",
+      "sourceObjectName": "Authored north/west road chain"
+    },
+    {
+      "id": "BLUE_S10",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N10",
+      "toNodeId": "BLUE_N11",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 450,
+          "y": 350
+        },
+        {
+          "x": 350,
+          "y": 350
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 450,
+          "y": 324.75
+        },
+        {
+          "x": 350,
+          "y": 324.75
+        },
+        {
+          "x": 350,
+          "y": 375.25
+        },
+        {
+          "x": 450,
+          "y": 375.25
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (18), Ground/TB_Env_GroundCC (17), Ground/TB_Env_GroundCC (16), Ground/TB_Env_GroundDB (1), Ground/TB_Env_GroundCC (14)",
+      "sourceObjectName": "Authored north/west road chain"
+    },
+    {
+      "id": "BLUE_S11",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N11",
+      "toNodeId": "BLUE_N12",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 350,
+          "y": 350
+        },
+        {
+          "x": 300,
+          "y": 350
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 350,
+          "y": 324.75
+        },
+        {
+          "x": 300,
+          "y": 324.75
+        },
+        {
+          "x": 300,
+          "y": 375.25
+        },
+        {
+          "x": 350,
+          "y": 375.25
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (18), Ground/TB_Env_GroundCC (17), Ground/TB_Env_GroundCC (16), Ground/TB_Env_GroundDB (1), Ground/TB_Env_GroundCC (14)",
+      "sourceObjectName": "Authored north/west road chain"
+    },
+    {
+      "id": "BLUE_S12",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N12",
+      "toNodeId": "BLUE_N13",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 300,
+          "y": 350
+        },
+        {
+          "x": 278.125,
+          "y": 353.125
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 296.5352,
+          "y": 325.7462
+        },
+        {
+          "x": 274.6602,
+          "y": 328.8712
+        },
+        {
+          "x": 281.5898,
+          "y": 377.3788
+        },
+        {
+          "x": 303.4648,
+          "y": 374.2538
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDA (13)",
+      "sourceObjectName": "TB_Env_GroundDA (13) measured four-step curve"
+    },
+    {
+      "id": "BLUE_S13",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N13",
+      "toNodeId": "BLUE_N14",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 278.125,
+          "y": 353.125
+        },
+        {
+          "x": 262.5,
+          "y": 362.5
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 265.5199,
+          "y": 332.1164
+        },
+        {
+          "x": 249.8949,
+          "y": 341.4914
+        },
+        {
+          "x": 275.1051,
+          "y": 383.5086
+        },
+        {
+          "x": 290.7301,
+          "y": 374.1336
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDA (13)",
+      "sourceObjectName": "TB_Env_GroundDA (13) measured four-step curve"
+    },
+    {
+      "id": "BLUE_S14",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N14",
+      "toNodeId": "BLUE_N15",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 262.5,
+          "y": 362.5
+        },
+        {
+          "x": 253.125,
+          "y": 378.125
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 241.4914,
+          "y": 349.8949
+        },
+        {
+          "x": 232.1164,
+          "y": 365.5199
+        },
+        {
+          "x": 274.1336,
+          "y": 390.7301
+        },
+        {
+          "x": 283.5086,
+          "y": 375.1051
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDA (13)",
+      "sourceObjectName": "TB_Env_GroundDA (13) measured four-step curve"
+    },
+    {
+      "id": "BLUE_S15",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N15",
+      "toNodeId": "BLUE_N16",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 253.125,
+          "y": 378.125
+        },
+        {
+          "x": 250,
+          "y": 400
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 228.8712,
+          "y": 374.6602
+        },
+        {
+          "x": 225.7462,
+          "y": 396.5352
+        },
+        {
+          "x": 274.2538,
+          "y": 403.4648
+        },
+        {
+          "x": 277.3788,
+          "y": 381.5898
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDA (13)",
+      "sourceObjectName": "TB_Env_GroundDA (13) measured four-step curve"
+    },
+    {
+      "id": "BLUE_S16",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N16",
+      "toNodeId": "BLUE_N17",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 250,
+          "y": 400
+        },
+        {
+          "x": 250,
+          "y": 450
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 224.75,
+          "y": 400
+        },
+        {
+          "x": 224.75,
+          "y": 450
+        },
+        {
+          "x": 275.25,
+          "y": 450
+        },
+        {
+          "x": 275.25,
+          "y": 400
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (25), Ground/TB_Env_GroundDB (7), Ground/TB_Env_GroundCC (26), Ground/TB_Env_GroundCC (27)",
+      "sourceObjectName": "Authored west/south road chain"
+    },
+    {
+      "id": "BLUE_S17",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N17",
+      "toNodeId": "BLUE_N18",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 250,
+          "y": 450
+        },
+        {
+          "x": 250,
+          "y": 550
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 224.75,
+          "y": 450
+        },
+        {
+          "x": 224.75,
+          "y": 550
+        },
+        {
+          "x": 275.25,
+          "y": 550
+        },
+        {
+          "x": 275.25,
+          "y": 450
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (25), Ground/TB_Env_GroundDB (7), Ground/TB_Env_GroundCC (26), Ground/TB_Env_GroundCC (27)",
+      "sourceObjectName": "Authored west/south road chain"
+    },
+    {
+      "id": "BLUE_S18",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N18",
+      "toNodeId": "BLUE_N19",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 250,
+          "y": 550
+        },
+        {
+          "x": 250,
+          "y": 650
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 224.75,
+          "y": 550
+        },
+        {
+          "x": 224.75,
+          "y": 650
+        },
+        {
+          "x": 275.25,
+          "y": 650
+        },
+        {
+          "x": 275.25,
+          "y": 550
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (25), Ground/TB_Env_GroundDB (7), Ground/TB_Env_GroundCC (26), Ground/TB_Env_GroundCC (27)",
+      "sourceObjectName": "Authored west/south road chain"
+    },
+    {
+      "id": "BLUE_S19",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N19",
+      "toNodeId": "BLUE_N20",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 250,
+          "y": 650
+        },
+        {
+          "x": 250,
+          "y": 750
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 224.75,
+          "y": 650
+        },
+        {
+          "x": 224.75,
+          "y": 750
+        },
+        {
+          "x": 275.25,
+          "y": 750
+        },
+        {
+          "x": 275.25,
+          "y": 650
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (25), Ground/TB_Env_GroundDB (7), Ground/TB_Env_GroundCC (26), Ground/TB_Env_GroundCC (27)",
+      "sourceObjectName": "Authored west/south road chain"
+    },
+    {
+      "id": "BLUE_S20",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N20",
+      "toNodeId": "BLUE_N21",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 250,
+          "y": 750
+        },
+        {
+          "x": 250,
+          "y": 800
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 224.75,
+          "y": 750
+        },
+        {
+          "x": 224.75,
+          "y": 800
+        },
+        {
+          "x": 275.25,
+          "y": 800
+        },
+        {
+          "x": 275.25,
+          "y": 750
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (25), Ground/TB_Env_GroundDB (7), Ground/TB_Env_GroundCC (26), Ground/TB_Env_GroundCC (27)",
+      "sourceObjectName": "Authored west/south road chain"
+    },
+    {
+      "id": "BLUE_S21",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N21",
+      "toNodeId": "BLUE_N22",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 250,
+          "y": 800
+        },
+        {
+          "x": 253.125,
+          "y": 821.875
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 225.7462,
+          "y": 803.4648
+        },
+        {
+          "x": 228.8712,
+          "y": 825.3398
+        },
+        {
+          "x": 277.3788,
+          "y": 818.4102
+        },
+        {
+          "x": 274.2538,
+          "y": 796.5352
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDA (4)",
+      "sourceObjectName": "TB_Env_GroundDA (4) measured four-step curve"
+    },
+    {
+      "id": "BLUE_S22",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N22",
+      "toNodeId": "BLUE_N23",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 253.125,
+          "y": 821.875
+        },
+        {
+          "x": 262.5,
+          "y": 837.5
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 232.1164,
+          "y": 834.4801
+        },
+        {
+          "x": 241.4914,
+          "y": 850.1051
+        },
+        {
+          "x": 283.5086,
+          "y": 824.8949
+        },
+        {
+          "x": 274.1336,
+          "y": 809.2699
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDA (4)",
+      "sourceObjectName": "TB_Env_GroundDA (4) measured four-step curve"
+    },
+    {
+      "id": "BLUE_S23",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N23",
+      "toNodeId": "BLUE_N24",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 262.5,
+          "y": 837.5
+        },
+        {
+          "x": 278.125,
+          "y": 846.875
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 249.8949,
+          "y": 858.5086
+        },
+        {
+          "x": 265.5199,
+          "y": 867.8836
+        },
+        {
+          "x": 290.7301,
+          "y": 825.8664
+        },
+        {
+          "x": 275.1051,
+          "y": 816.4914
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDA (4)",
+      "sourceObjectName": "TB_Env_GroundDA (4) measured four-step curve"
+    },
+    {
+      "id": "BLUE_S24",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N24",
+      "toNodeId": "BLUE_N25",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 278.125,
+          "y": 846.875
+        },
+        {
+          "x": 300,
+          "y": 850
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 274.6602,
+          "y": 871.1288
+        },
+        {
+          "x": 296.5352,
+          "y": 874.2538
+        },
+        {
+          "x": 303.4648,
+          "y": 825.7462
+        },
+        {
+          "x": 281.5898,
+          "y": 822.6212
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDA (4)",
+      "sourceObjectName": "TB_Env_GroundDA (4) measured four-step curve"
+    },
+    {
+      "id": "BLUE_S25",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N25",
+      "toNodeId": "BLUE_N26",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 300,
+          "y": 850
+        },
+        {
+          "x": 350,
+          "y": 850
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 300,
+          "y": 875.25
+        },
+        {
+          "x": 350,
+          "y": 875.25
+        },
+        {
+          "x": 350,
+          "y": 824.75
+        },
+        {
+          "x": 300,
+          "y": 824.75
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (9)",
+      "sourceObjectName": "TB_Env_GroundCC (9)"
+    },
+    {
+      "id": "BLUE_S26",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N26",
+      "toNodeId": "BLUE_N27",
+      "kind": "CORE_FORECOURT_APPROACH",
+      "centerlinePoints": [
+        {
+          "x": 350,
+          "y": 850
+        },
+        {
+          "x": 350,
+          "y": 875.25
+        }
+      ],
+      "halfWidth": 15,
+      "corridorPolygon": [
+        {
+          "x": 335,
+          "y": 850
+        },
+        {
+          "x": 335,
+          "y": 875.25
+        },
+        {
+          "x": 365,
+          "y": 875.25
+        },
+        {
+          "x": 365,
+          "y": 850
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (9) -> Towers/TB_Barracks_Lvl4B",
+      "sourceObjectName": "CORE_COURTYARD_ACCESS"
+    },
+    {
+      "id": "BLUE_S27",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N27",
+      "toNodeId": "BLUE_N28",
+      "kind": "CORE_FORECOURT_APPROACH",
+      "centerlinePoints": [
+        {
+          "x": 350,
+          "y": 875.25
+        },
+        {
+          "x": 356.3,
+          "y": 905
+        }
+      ],
+      "halfWidth": 15,
+      "corridorPolygon": [
+        {
+          "x": 335.3254,
+          "y": 878.3576
+        },
+        {
+          "x": 341.6254,
+          "y": 908.1076
+        },
+        {
+          "x": 370.9746,
+          "y": 901.8924
+        },
+        {
+          "x": 364.6746,
+          "y": 872.1424
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (9) -> Towers/TB_Barracks_Lvl4B",
+      "sourceObjectName": "CORE_COURTYARD_ACCESS"
+    },
+    {
+      "id": "BLUE_S28",
+      "routeId": "BLUE",
+      "fromNodeId": "BLUE_N28",
+      "toNodeId": "BLUE_N29",
+      "kind": "CORE_FORECOURT_APPROACH",
+      "centerlinePoints": [
+        {
+          "x": 356.3,
+          "y": 905
+        },
+        {
+          "x": 361.3,
+          "y": 930
+        }
+      ],
+      "halfWidth": 15,
+      "corridorPolygon": [
+        {
+          "x": 341.5913,
+          "y": 907.9417
+        },
+        {
+          "x": 346.5913,
+          "y": 932.9417
+        },
+        {
+          "x": 376.0087,
+          "y": 927.0583
+        },
+        {
+          "x": 371.0087,
+          "y": 902.0583
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (9) -> Towers/TB_Barracks_Lvl4B",
+      "sourceObjectName": "CORE_COURTYARD_ACCESS"
+    },
+    {
+      "id": "YELLOW_S00",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N00",
+      "toNodeId": "YELLOW_N01",
+      "kind": "BASE_EXIT_CONNECTOR",
+      "centerlinePoints": [
+        {
+          "x": 1035,
+          "y": 300
+        },
+        {
+          "x": 1035,
+          "y": 324.75
+        }
+      ],
+      "halfWidth": 3,
+      "corridorPolygon": [
+        {
+          "x": 1032,
+          "y": 300
+        },
+        {
+          "x": 1032,
+          "y": 324.75
+        },
+        {
+          "x": 1038,
+          "y": 324.75
+        },
+        {
+          "x": 1038,
+          "y": 300
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Towers/TB_Barracks_Lvl3 + Ground/TB_Env_GroundCC (21)",
+      "sourceObjectName": "TB_Barracks_Lvl3 south door / TB_Env_GroundCC (21)"
+    },
+    {
+      "id": "YELLOW_S01",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N01",
+      "toNodeId": "YELLOW_N02",
+      "kind": "BASE_EXIT_CONNECTOR",
+      "centerlinePoints": [
+        {
+          "x": 1035,
+          "y": 324.75
+        },
+        {
+          "x": 1035,
+          "y": 350
+        }
+      ],
+      "halfWidth": 3,
+      "corridorPolygon": [
+        {
+          "x": 1032,
+          "y": 324.75
+        },
+        {
+          "x": 1032,
+          "y": 350
+        },
+        {
+          "x": 1038,
+          "y": 350
+        },
+        {
+          "x": 1038,
+          "y": 324.75
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Towers/TB_Barracks_Lvl3 + Ground/TB_Env_GroundCC (21)",
+      "sourceObjectName": "TB_Barracks_Lvl3 south door / TB_Env_GroundCC (21)"
+    },
+    {
+      "id": "YELLOW_S02",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N02",
+      "toNodeId": "YELLOW_N03",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 1035,
+          "y": 350
+        },
+        {
+          "x": 1100,
+          "y": 350
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 1035,
+          "y": 375.25
+        },
+        {
+          "x": 1100,
+          "y": 375.25
+        },
+        {
+          "x": 1100,
+          "y": 324.75
+        },
+        {
+          "x": 1035,
+          "y": 324.75
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (21)",
+      "sourceObjectName": "TB_Env_GroundCC (21)"
+    },
+    {
+      "id": "YELLOW_S03",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N03",
+      "toNodeId": "YELLOW_N04",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 1100,
+          "y": 350
+        },
+        {
+          "x": 1121.875,
+          "y": 353.125
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 1096.5352,
+          "y": 374.2538
+        },
+        {
+          "x": 1118.4102,
+          "y": 377.3788
+        },
+        {
+          "x": 1125.3398,
+          "y": 328.8712
+        },
+        {
+          "x": 1103.4648,
+          "y": 325.7462
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDB (4)",
+      "sourceObjectName": "TB_Env_GroundDB (4) measured four-step curve"
+    },
+    {
+      "id": "YELLOW_S04",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N04",
+      "toNodeId": "YELLOW_N05",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 1121.875,
+          "y": 353.125
+        },
+        {
+          "x": 1137.5,
+          "y": 362.5
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 1109.2699,
+          "y": 374.1336
+        },
+        {
+          "x": 1124.8949,
+          "y": 383.5086
+        },
+        {
+          "x": 1150.1051,
+          "y": 341.4914
+        },
+        {
+          "x": 1134.4801,
+          "y": 332.1164
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDB (4)",
+      "sourceObjectName": "TB_Env_GroundDB (4) measured four-step curve"
+    },
+    {
+      "id": "YELLOW_S05",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N05",
+      "toNodeId": "YELLOW_N06",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 1137.5,
+          "y": 362.5
+        },
+        {
+          "x": 1146.875,
+          "y": 378.125
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 1116.4914,
+          "y": 375.1051
+        },
+        {
+          "x": 1125.8664,
+          "y": 390.7301
+        },
+        {
+          "x": 1167.8836,
+          "y": 365.5199
+        },
+        {
+          "x": 1158.5086,
+          "y": 349.8949
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDB (4)",
+      "sourceObjectName": "TB_Env_GroundDB (4) measured four-step curve"
+    },
+    {
+      "id": "YELLOW_S06",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N06",
+      "toNodeId": "YELLOW_N07",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 1146.875,
+          "y": 378.125
+        },
+        {
+          "x": 1150,
+          "y": 400
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 1122.6212,
+          "y": 381.5898
+        },
+        {
+          "x": 1125.7462,
+          "y": 403.4648
+        },
+        {
+          "x": 1174.2538,
+          "y": 396.5352
+        },
+        {
+          "x": 1171.1288,
+          "y": 374.6602
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDB (4)",
+      "sourceObjectName": "TB_Env_GroundDB (4) measured four-step curve"
+    },
+    {
+      "id": "YELLOW_S07",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N07",
+      "toNodeId": "YELLOW_N08",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 1150,
+          "y": 400
+        },
+        {
+          "x": 1150,
+          "y": 450
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 1124.75,
+          "y": 400
+        },
+        {
+          "x": 1124.75,
+          "y": 450
+        },
+        {
+          "x": 1175.25,
+          "y": 450
+        },
+        {
+          "x": 1175.25,
+          "y": 400
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (22), Ground/TB_Env_GroundCC (20)",
+      "sourceObjectName": "Authored east road chain"
+    },
+    {
+      "id": "YELLOW_S08",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N08",
+      "toNodeId": "YELLOW_N09",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 1150,
+          "y": 450
+        },
+        {
+          "x": 1150,
+          "y": 550
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 1124.75,
+          "y": 450
+        },
+        {
+          "x": 1124.75,
+          "y": 550
+        },
+        {
+          "x": 1175.25,
+          "y": 550
+        },
+        {
+          "x": 1175.25,
+          "y": 450
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (22), Ground/TB_Env_GroundCC (20)",
+      "sourceObjectName": "Authored east road chain"
+    },
+    {
+      "id": "YELLOW_S09",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N09",
+      "toNodeId": "YELLOW_N10",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 1150,
+          "y": 550
+        },
+        {
+          "x": 1150,
+          "y": 600
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 1124.75,
+          "y": 550
+        },
+        {
+          "x": 1124.75,
+          "y": 600
+        },
+        {
+          "x": 1175.25,
+          "y": 600
+        },
+        {
+          "x": 1175.25,
+          "y": 550
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (22), Ground/TB_Env_GroundCC (20)",
+      "sourceObjectName": "Authored east road chain"
+    },
+    {
+      "id": "YELLOW_S10",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N10",
+      "toNodeId": "YELLOW_N11",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 1150,
+          "y": 600
+        },
+        {
+          "x": 1125,
+          "y": 625
+        }
+      ],
+      "halfWidth": 14,
+      "corridorPolygon": [
+        {
+          "x": 1140.1005,
+          "y": 590.1005
+        },
+        {
+          "x": 1115.1005,
+          "y": 615.1005
+        },
+        {
+          "x": 1134.8995,
+          "y": 634.8995
+        },
+        {
+          "x": 1159.8995,
+          "y": 609.8995
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundEA (3), Ground/TB_Env_GroundEB (2)",
+      "sourceObjectName": "Measured diagonal EA/EB road chain"
+    },
+    {
+      "id": "YELLOW_S11",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N11",
+      "toNodeId": "YELLOW_N12",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 1125,
+          "y": 625
+        },
+        {
+          "x": 1100,
+          "y": 650
+        }
+      ],
+      "halfWidth": 14,
+      "corridorPolygon": [
+        {
+          "x": 1115.1005,
+          "y": 615.1005
+        },
+        {
+          "x": 1090.1005,
+          "y": 640.1005
+        },
+        {
+          "x": 1109.8995,
+          "y": 659.8995
+        },
+        {
+          "x": 1134.8995,
+          "y": 634.8995
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundEA (3), Ground/TB_Env_GroundEB (2)",
+      "sourceObjectName": "Measured diagonal EA/EB road chain"
+    },
+    {
+      "id": "YELLOW_S12",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N12",
+      "toNodeId": "YELLOW_N13",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 1100,
+          "y": 650
+        },
+        {
+          "x": 1050,
+          "y": 700
+        }
+      ],
+      "halfWidth": 14,
+      "corridorPolygon": [
+        {
+          "x": 1090.1005,
+          "y": 640.1005
+        },
+        {
+          "x": 1040.1005,
+          "y": 690.1005
+        },
+        {
+          "x": 1059.8995,
+          "y": 709.8995
+        },
+        {
+          "x": 1109.8995,
+          "y": 659.8995
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundEA (3), Ground/TB_Env_GroundEB (2)",
+      "sourceObjectName": "Measured diagonal EA/EB road chain"
+    },
+    {
+      "id": "YELLOW_S13",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N13",
+      "toNodeId": "YELLOW_N14",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 1050,
+          "y": 700
+        },
+        {
+          "x": 1046.875,
+          "y": 721.875
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 1025.7462,
+          "y": 696.5352
+        },
+        {
+          "x": 1022.6212,
+          "y": 718.4102
+        },
+        {
+          "x": 1071.1288,
+          "y": 725.3398
+        },
+        {
+          "x": 1074.2538,
+          "y": 703.4648
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDB (5)",
+      "sourceObjectName": "TB_Env_GroundDB (5) measured four-step curve"
+    },
+    {
+      "id": "YELLOW_S14",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N14",
+      "toNodeId": "YELLOW_N15",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 1046.875,
+          "y": 721.875
+        },
+        {
+          "x": 1037.5,
+          "y": 737.5
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 1025.8664,
+          "y": 709.2699
+        },
+        {
+          "x": 1016.4914,
+          "y": 724.8949
+        },
+        {
+          "x": 1058.5086,
+          "y": 750.1051
+        },
+        {
+          "x": 1067.8836,
+          "y": 734.4801
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDB (5)",
+      "sourceObjectName": "TB_Env_GroundDB (5) measured four-step curve"
+    },
+    {
+      "id": "YELLOW_S15",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N15",
+      "toNodeId": "YELLOW_N16",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 1037.5,
+          "y": 737.5
+        },
+        {
+          "x": 1021.875,
+          "y": 746.875
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 1024.8949,
+          "y": 716.4914
+        },
+        {
+          "x": 1009.2699,
+          "y": 725.8664
+        },
+        {
+          "x": 1034.4801,
+          "y": 767.8836
+        },
+        {
+          "x": 1050.1051,
+          "y": 758.5086
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDB (5)",
+      "sourceObjectName": "TB_Env_GroundDB (5) measured four-step curve"
+    },
+    {
+      "id": "YELLOW_S16",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N16",
+      "toNodeId": "YELLOW_N17",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 1021.875,
+          "y": 746.875
+        },
+        {
+          "x": 1000,
+          "y": 750
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 1018.4102,
+          "y": 722.6212
+        },
+        {
+          "x": 996.5352,
+          "y": 725.7462
+        },
+        {
+          "x": 1003.4648,
+          "y": 774.2538
+        },
+        {
+          "x": 1025.3398,
+          "y": 771.1288
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDB (5)",
+      "sourceObjectName": "TB_Env_GroundDB (5) measured four-step curve"
+    },
+    {
+      "id": "YELLOW_S17",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N17",
+      "toNodeId": "YELLOW_N18",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 1000,
+          "y": 750
+        },
+        {
+          "x": 950,
+          "y": 750
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 1000,
+          "y": 724.75
+        },
+        {
+          "x": 950,
+          "y": 724.75
+        },
+        {
+          "x": 950,
+          "y": 775.25
+        },
+        {
+          "x": 1000,
+          "y": 775.25
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (13)",
+      "sourceObjectName": "TB_Env_GroundCC (13)"
+    },
+    {
+      "id": "YELLOW_S18",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N18",
+      "toNodeId": "YELLOW_N19",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 950,
+          "y": 750
+        },
+        {
+          "x": 900.0034,
+          "y": 755
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 947.4874,
+          "y": 724.8753
+        },
+        {
+          "x": 897.4908,
+          "y": 729.8753
+        },
+        {
+          "x": 902.516,
+          "y": 780.1247
+        },
+        {
+          "x": 952.5126,
+          "y": 775.1247
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (13)",
+      "sourceObjectName": "TB_Env_GroundCC (13)"
+    },
+    {
+      "id": "YELLOW_S19",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N19",
+      "toNodeId": "YELLOW_N20",
+      "kind": "BRIDGE",
+      "centerlinePoints": [
+        {
+          "x": 900.0034,
+          "y": 755
+        },
+        {
+          "x": 850.0034,
+          "y": 755
+        }
+      ],
+      "halfWidth": 3.5,
+      "corridorPolygon": [
+        {
+          "x": 800.0034,
+          "y": 758.96
+        },
+        {
+          "x": 900.0034,
+          "y": 758.96
+        },
+        {
+          "x": 900.0034,
+          "y": 751.04
+        },
+        {
+          "x": 800.0034,
+          "y": 751.04
+        }
+      ],
+      "deckPolygon": [
+        {
+          "x": 800.0034,
+          "y": 771.96
+        },
+        {
+          "x": 900.0034,
+          "y": 771.96
+        },
+        {
+          "x": 900.0034,
+          "y": 738.04
+        },
+        {
+          "x": 800.0034,
+          "y": 738.04
+        }
+      ],
+      "sourceHierarchyPath": "Structures/TB_Str_Bridge (1)",
+      "sourceObjectName": "TB_Str_Bridge (1)"
+    },
+    {
+      "id": "YELLOW_S20",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N20",
+      "toNodeId": "YELLOW_N21",
+      "kind": "BRIDGE",
+      "centerlinePoints": [
+        {
+          "x": 850.0034,
+          "y": 755
+        },
+        {
+          "x": 800.0034,
+          "y": 755
+        }
+      ],
+      "halfWidth": 3.5,
+      "corridorPolygon": [
+        {
+          "x": 800.0034,
+          "y": 758.96
+        },
+        {
+          "x": 900.0034,
+          "y": 758.96
+        },
+        {
+          "x": 900.0034,
+          "y": 751.04
+        },
+        {
+          "x": 800.0034,
+          "y": 751.04
+        }
+      ],
+      "deckPolygon": [
+        {
+          "x": 800.0034,
+          "y": 771.96
+        },
+        {
+          "x": 900.0034,
+          "y": 771.96
+        },
+        {
+          "x": 900.0034,
+          "y": 738.04
+        },
+        {
+          "x": 800.0034,
+          "y": 738.04
+        }
+      ],
+      "sourceHierarchyPath": "Structures/TB_Str_Bridge (1)",
+      "sourceObjectName": "TB_Str_Bridge (1)"
+    },
+    {
+      "id": "YELLOW_S21",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N21",
+      "toNodeId": "YELLOW_N22",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 800.0034,
+          "y": 755
+        },
+        {
+          "x": 750,
+          "y": 750
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 802.5157,
+          "y": 729.8753
+        },
+        {
+          "x": 752.5123,
+          "y": 724.8753
+        },
+        {
+          "x": 747.4877,
+          "y": 775.1247
+        },
+        {
+          "x": 797.4911,
+          "y": 780.1247
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (11)",
+      "sourceObjectName": "TB_Env_GroundCC (11)"
+    },
+    {
+      "id": "YELLOW_S22",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N22",
+      "toNodeId": "YELLOW_N23",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 750,
+          "y": 750
+        },
+        {
+          "x": 700,
+          "y": 750
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 750,
+          "y": 724.75
+        },
+        {
+          "x": 700,
+          "y": 724.75
+        },
+        {
+          "x": 700,
+          "y": 775.25
+        },
+        {
+          "x": 750,
+          "y": 775.25
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (11)",
+      "sourceObjectName": "TB_Env_GroundCC (11)"
+    },
+    {
+      "id": "YELLOW_S23",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N23",
+      "toNodeId": "YELLOW_N24",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 700,
+          "y": 750
+        },
+        {
+          "x": 678.125,
+          "y": 753.125
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 696.5352,
+          "y": 725.7462
+        },
+        {
+          "x": 674.6602,
+          "y": 728.8712
+        },
+        {
+          "x": 681.5898,
+          "y": 777.3788
+        },
+        {
+          "x": 703.4648,
+          "y": 774.2538
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDA (6)",
+      "sourceObjectName": "TB_Env_GroundDA (6) measured four-step curve"
+    },
+    {
+      "id": "YELLOW_S24",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N24",
+      "toNodeId": "YELLOW_N25",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 678.125,
+          "y": 753.125
+        },
+        {
+          "x": 662.5,
+          "y": 762.5
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 665.5199,
+          "y": 732.1164
+        },
+        {
+          "x": 649.8949,
+          "y": 741.4914
+        },
+        {
+          "x": 675.1051,
+          "y": 783.5086
+        },
+        {
+          "x": 690.7301,
+          "y": 774.1336
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDA (6)",
+      "sourceObjectName": "TB_Env_GroundDA (6) measured four-step curve"
+    },
+    {
+      "id": "YELLOW_S25",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N25",
+      "toNodeId": "YELLOW_N26",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 662.5,
+          "y": 762.5
+        },
+        {
+          "x": 653.125,
+          "y": 778.125
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 641.4914,
+          "y": 749.8949
+        },
+        {
+          "x": 632.1164,
+          "y": 765.5199
+        },
+        {
+          "x": 674.1336,
+          "y": 790.7301
+        },
+        {
+          "x": 683.5086,
+          "y": 775.1051
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDA (6)",
+      "sourceObjectName": "TB_Env_GroundDA (6) measured four-step curve"
+    },
+    {
+      "id": "YELLOW_S26",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N26",
+      "toNodeId": "YELLOW_N27",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 653.125,
+          "y": 778.125
+        },
+        {
+          "x": 650,
+          "y": 800
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 628.8712,
+          "y": 774.6602
+        },
+        {
+          "x": 625.7462,
+          "y": 796.5352
+        },
+        {
+          "x": 674.2538,
+          "y": 803.4648
+        },
+        {
+          "x": 677.3788,
+          "y": 781.5898
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDA (6)",
+      "sourceObjectName": "TB_Env_GroundDA (6) measured four-step curve"
+    },
+    {
+      "id": "YELLOW_S27",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N27",
+      "toNodeId": "YELLOW_N28",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 650,
+          "y": 800
+        },
+        {
+          "x": 646.875,
+          "y": 821.875
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 625.7462,
+          "y": 796.5352
+        },
+        {
+          "x": 622.6212,
+          "y": 818.4102
+        },
+        {
+          "x": 671.1288,
+          "y": 825.3398
+        },
+        {
+          "x": 674.2538,
+          "y": 803.4648
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDB (6)",
+      "sourceObjectName": "TB_Env_GroundDB (6) measured four-step curve"
+    },
+    {
+      "id": "YELLOW_S28",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N28",
+      "toNodeId": "YELLOW_N29",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 646.875,
+          "y": 821.875
+        },
+        {
+          "x": 637.5,
+          "y": 837.5
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 625.8664,
+          "y": 809.2699
+        },
+        {
+          "x": 616.4914,
+          "y": 824.8949
+        },
+        {
+          "x": 658.5086,
+          "y": 850.1051
+        },
+        {
+          "x": 667.8836,
+          "y": 834.4801
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDB (6)",
+      "sourceObjectName": "TB_Env_GroundDB (6) measured four-step curve"
+    },
+    {
+      "id": "YELLOW_S29",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N29",
+      "toNodeId": "YELLOW_N30",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 637.5,
+          "y": 837.5
+        },
+        {
+          "x": 621.875,
+          "y": 846.875
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 624.8949,
+          "y": 816.4914
+        },
+        {
+          "x": 609.2699,
+          "y": 825.8664
+        },
+        {
+          "x": 634.4801,
+          "y": 867.8836
+        },
+        {
+          "x": 650.1051,
+          "y": 858.5086
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDB (6)",
+      "sourceObjectName": "TB_Env_GroundDB (6) measured four-step curve"
+    },
+    {
+      "id": "YELLOW_S30",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N30",
+      "toNodeId": "YELLOW_N31",
+      "kind": "ROAD_JUNCTION",
+      "centerlinePoints": [
+        {
+          "x": 621.875,
+          "y": 846.875
+        },
+        {
+          "x": 600,
+          "y": 850
+        }
+      ],
+      "halfWidth": 24.5,
+      "corridorPolygon": [
+        {
+          "x": 618.4102,
+          "y": 822.6212
+        },
+        {
+          "x": 596.5352,
+          "y": 825.7462
+        },
+        {
+          "x": 603.4648,
+          "y": 874.2538
+        },
+        {
+          "x": 625.3398,
+          "y": 871.1288
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundDB (6)",
+      "sourceObjectName": "TB_Env_GroundDB (6) measured four-step curve"
+    },
+    {
+      "id": "YELLOW_S31",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N31",
+      "toNodeId": "YELLOW_N32",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 600,
+          "y": 850
+        },
+        {
+          "x": 550,
+          "y": 850
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 600,
+          "y": 824.75
+        },
+        {
+          "x": 550,
+          "y": 824.75
+        },
+        {
+          "x": 550,
+          "y": 875.25
+        },
+        {
+          "x": 600,
+          "y": 875.25
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (10), Ground/TB_Env_GroundCC (9)",
+      "sourceObjectName": "Authored south road chain"
+    },
+    {
+      "id": "YELLOW_S32",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N32",
+      "toNodeId": "YELLOW_N33",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 550,
+          "y": 850
+        },
+        {
+          "x": 450,
+          "y": 850
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 550,
+          "y": 824.75
+        },
+        {
+          "x": 450,
+          "y": 824.75
+        },
+        {
+          "x": 450,
+          "y": 875.25
+        },
+        {
+          "x": 550,
+          "y": 875.25
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (10), Ground/TB_Env_GroundCC (9)",
+      "sourceObjectName": "Authored south road chain"
+    },
+    {
+      "id": "YELLOW_S33",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N33",
+      "toNodeId": "YELLOW_N34",
+      "kind": "ROAD",
+      "centerlinePoints": [
+        {
+          "x": 450,
+          "y": 850
+        },
+        {
+          "x": 350,
+          "y": 850
+        }
+      ],
+      "halfWidth": 25.25,
+      "corridorPolygon": [
+        {
+          "x": 450,
+          "y": 824.75
+        },
+        {
+          "x": 350,
+          "y": 824.75
+        },
+        {
+          "x": 350,
+          "y": 875.25
+        },
+        {
+          "x": 450,
+          "y": 875.25
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (10), Ground/TB_Env_GroundCC (9)",
+      "sourceObjectName": "Authored south road chain"
+    },
+    {
+      "id": "YELLOW_S34",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N34",
+      "toNodeId": "YELLOW_N35",
+      "kind": "CORE_FORECOURT_APPROACH",
+      "centerlinePoints": [
+        {
+          "x": 350,
+          "y": 850
+        },
+        {
+          "x": 350,
+          "y": 875.25
+        }
+      ],
+      "halfWidth": 15,
+      "corridorPolygon": [
+        {
+          "x": 335,
+          "y": 850
+        },
+        {
+          "x": 335,
+          "y": 875.25
+        },
+        {
+          "x": 365,
+          "y": 875.25
+        },
+        {
+          "x": 365,
+          "y": 850
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (9) -> Towers/TB_Barracks_Lvl4B",
+      "sourceObjectName": "CORE_COURTYARD_ACCESS"
+    },
+    {
+      "id": "YELLOW_S35",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N35",
+      "toNodeId": "YELLOW_N36",
+      "kind": "CORE_FORECOURT_APPROACH",
+      "centerlinePoints": [
+        {
+          "x": 350,
+          "y": 875.25
+        },
+        {
+          "x": 356.3,
+          "y": 905
+        }
+      ],
+      "halfWidth": 15,
+      "corridorPolygon": [
+        {
+          "x": 335.3254,
+          "y": 878.3576
+        },
+        {
+          "x": 341.6254,
+          "y": 908.1076
+        },
+        {
+          "x": 370.9746,
+          "y": 901.8924
+        },
+        {
+          "x": 364.6746,
+          "y": 872.1424
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (9) -> Towers/TB_Barracks_Lvl4B",
+      "sourceObjectName": "CORE_COURTYARD_ACCESS"
+    },
+    {
+      "id": "YELLOW_S36",
+      "routeId": "YELLOW",
+      "fromNodeId": "YELLOW_N36",
+      "toNodeId": "YELLOW_N37",
+      "kind": "CORE_FORECOURT_APPROACH",
+      "centerlinePoints": [
+        {
+          "x": 356.3,
+          "y": 905
+        },
+        {
+          "x": 361.3,
+          "y": 930
+        }
+      ],
+      "halfWidth": 15,
+      "corridorPolygon": [
+        {
+          "x": 341.5913,
+          "y": 907.9417
+        },
+        {
+          "x": 346.5913,
+          "y": 932.9417
+        },
+        {
+          "x": 376.0087,
+          "y": 927.0583
+        },
+        {
+          "x": 371.0087,
+          "y": 902.0583
+        }
+      ],
+      "deckPolygon": [],
+      "sourceHierarchyPath": "Ground/TB_Env_GroundCC (9) -> Towers/TB_Barracks_Lvl4B",
+      "sourceObjectName": "CORE_COURTYARD_ACCESS"
+    }
+  ]
+}
+

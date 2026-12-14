@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "modeId": "SIDE_ASSAULT_MODE_V1",
+  "mapId": "MAP01_FRONTIER_VILLAGE",
+  "layoutId": "SIDE_ASSAULT_MODE_V1",
+  "mapLayoutVersion": "NO328_SIDE_ASSAULT_V1",
+  "contentHash": "sha256:4f2c79db18cb0cb52c01b81a251a3b30eca082028293d1de1ab09b3e64e804f5",
+  "navigationSource": { "layoutId": "NO328_RUSH_RIVER_V1", "contentHash": "sha256:0bf3b2c1e2d7cc2b3faa8fe8939f998d88a35e228d1d4d9999b33175a93db28f", "obstaclePolicy": "REPLACE_WITH_ADDITIONS" },
+  "sceneBinding": { "scenePath": "Assets/StrategyDefense/SideAssault/Generated/Scenes/SIDE_ASSAULT_MODE_V1.unity", "environmentRootPath": "SIDE_ASSAULT_MODE_V1/单侧攻防战场" },
+  "world": { "width": 1300, "height": 1100 },
+  "coordinateMapping": { "gameXWorldAxis": { "x": 1, "y": 0, "z": 0 }, "gameYWorldAxis": { "x": 0, "y": 0, "z": -1 }, "gameplayOrigin": { "x": 0, "y": 0 }, "north": "NEGATIVE_GAME_Y", "worldOrigin": { "x": -88.13, "y": 0, "z": 28 }, "worldUnitsPerGameplayUnit": 0.1 },
+  "cameraBounds": { "minX": 61.3, "maxX": 1241.3, "minY": 50, "maxY": 1050, "defaultFocus": { "x": 650, "y": 550 }, "overviewFocus": { "x": 650, "y": 550 } },
+  "sortieCamps": {
+    "MAIN": {
+      "id": "ATTACKER_CAMP_MAIN_EXIT", "label": "攻击方营地·主路出口", "routeId": "MAIN", "center": { "x": 160, "y": 500 },
+      "sortieSlots": [{ "x": 125, "y": 480 }, { "x": 160, "y": 480 }, { "x": 195, "y": 480 }, { "x": 125, "y": 515 }, { "x": 160, "y": 515 }, { "x": 195, "y": 515 }],
+      "sceneObjectPath": "SIDE_ASSAULT_MODE_V1/攻击方营地/主路出口"
+    },
+    "FLANK": {
+      "id": "ATTACKER_CAMP_FLANK_EXIT", "label": "攻击方营地·侧路出口", "routeId": "FLANK", "center": { "x": 160, "y": 620 },
+      "sortieSlots": [{ "x": 125, "y": 605 }, { "x": 160, "y": 605 }, { "x": 195, "y": 605 }, { "x": 125, "y": 640 }, { "x": 160, "y": 640 }, { "x": 195, "y": 640 }],
+      "sceneObjectPath": "SIDE_ASSAULT_MODE_V1/攻击方营地/侧路出口"
+    }
+  },
+  "routes": {
+    "MAIN": {
+      "id": "MAIN", "label": "主路突击", "campId": "ATTACKER_CAMP_MAIN_EXIT",
+      "stages": [
+        { "id": "MAIN_CAMP", "label": "主路出营", "kind": "CAMP", "anchor": { "x": 180, "y": 500 }, "sceneObjectPath": "路线/主路/出营" },
+        { "id": "MAIN_UPPER_ENTRY", "label": "主路前段", "kind": "APPROACH", "anchor": { "x": 360, "y": 400 }, "sceneObjectPath": "路线/主路/前段" },
+        { "id": "MAIN_UPPER_MID", "label": "主路中段", "kind": "APPROACH", "anchor": { "x": 650, "y": 400 }, "sceneObjectPath": "路线/主路/中段" },
+        { "id": "MAIN_TOWER", "label": "主路炮塔前沿", "kind": "TOWER", "anchor": { "x": 835, "y": 430 }, "sceneObjectPath": "路线/主路/炮塔前沿" },
+        { "id": "MAIN_CORE", "label": "主路核心前沿", "kind": "CORE", "anchor": { "x": 1055, "y": 530 }, "sceneObjectPath": "路线/主路/核心前沿" }
+      ],
+      "connectors": [
+        { "id": "MAIN_CONNECTOR_0", "fromStageId": "MAIN_CAMP", "toStageId": "MAIN_UPPER_ENTRY", "waypoints": [{ "x": 260, "y": 450 }] },
+        { "id": "MAIN_CONNECTOR_1", "fromStageId": "MAIN_UPPER_ENTRY", "toStageId": "MAIN_UPPER_MID", "waypoints": [{ "x": 500, "y": 400 }] },
+        { "id": "MAIN_CONNECTOR_2", "fromStageId": "MAIN_UPPER_MID", "toStageId": "MAIN_TOWER", "waypoints": [{ "x": 760, "y": 400 }] },
+        { "id": "MAIN_CONNECTOR_3", "fromStageId": "MAIN_TOWER", "toStageId": "MAIN_CORE", "waypoints": [{ "x": 980, "y": 470 }] }
+      ]
+    },
+    "FLANK": {
+      "id": "FLANK", "label": "侧路迂回", "campId": "ATTACKER_CAMP_FLANK_EXIT",
+      "stages": [
+        { "id": "FLANK_CAMP", "label": "侧路出营", "kind": "CAMP", "anchor": { "x": 180, "y": 620 }, "sceneObjectPath": "路线/侧路/出营" },
+        { "id": "FLANK_LOWER_ENTRY", "label": "侧路前段", "kind": "APPROACH", "anchor": { "x": 360, "y": 720 }, "sceneObjectPath": "路线/侧路/前段" },
+        { "id": "FLANK_LOWER_MID", "label": "侧路中段", "kind": "APPROACH", "anchor": { "x": 650, "y": 760 }, "sceneObjectPath": "路线/侧路/中段" },
+        { "id": "FLANK_TOWER", "label": "侧路炮塔迂回点", "kind": "TOWER", "anchor": { "x": 965, "y": 650 }, "sceneObjectPath": "路线/侧路/炮塔迂回点" },
+        { "id": "FLANK_CORE", "label": "侧路核心前沿", "kind": "CORE", "anchor": { "x": 1055, "y": 570 }, "sceneObjectPath": "路线/侧路/核心前沿" }
+      ],
+      "connectors": [
+        { "id": "FLANK_CONNECTOR_0", "fromStageId": "FLANK_CAMP", "toStageId": "FLANK_LOWER_ENTRY", "waypoints": [{ "x": 260, "y": 680 }] },
+        { "id": "FLANK_CONNECTOR_1", "fromStageId": "FLANK_LOWER_ENTRY", "toStageId": "FLANK_LOWER_MID", "waypoints": [{ "x": 500, "y": 760 }] },
+        { "id": "FLANK_CONNECTOR_2", "fromStageId": "FLANK_LOWER_MID", "toStageId": "FLANK_TOWER", "waypoints": [{ "x": 800, "y": 760 }, { "x": 930, "y": 700 }] },
+        { "id": "FLANK_CONNECTOR_3", "fromStageId": "FLANK_TOWER", "toStageId": "FLANK_CORE", "waypoints": [{ "x": 1000, "y": 630 }] }
+      ]
+    }
+  },
+  "crossConnectors": [
+    { "id": "MAIN_TO_FLANK_CROSS", "fromRouteId": "MAIN", "toRouteId": "FLANK", "fromStageId": "MAIN_UPPER_MID", "toStageId": "FLANK_LOWER_MID", "waypoints": [{ "x": 650, "y": 470 }, { "x": 650, "y": 550 }, { "x": 650, "y": 650 }, { "x": 650, "y": 700 }] },
+    { "id": "FLANK_TO_MAIN_CROSS", "fromRouteId": "FLANK", "toRouteId": "MAIN", "fromStageId": "FLANK_LOWER_MID", "toStageId": "MAIN_UPPER_MID", "waypoints": [{ "x": 650, "y": 700 }, { "x": 650, "y": 650 }, { "x": 650, "y": 550 }, { "x": 650, "y": 470 }] }
+  ],
+  "structures": {
+    "TOWER_01": { "id": "TOWER_01", "label": "主路防御炮塔", "center": { "x": 900, "y": 430 }, "footprint": [{ "x": 860, "y": 390 }, { "x": 940, "y": 390 }, { "x": 940, "y": 470 }, { "x": 860, "y": 470 }], "attackStations": [{ "x": 835, "y": 410 }, { "x": 835, "y": 450 }, { "x": 900, "y": 365 }, { "x": 965, "y": 430 }], "sceneObjectPath": "SIDE_ASSAULT_MODE_V1/防守方村落/主路防御炮塔" },
+    "CORE_01": { "id": "CORE_01", "label": "防守方核心", "center": { "x": 1120, "y": 550 }, "footprint": [{ "x": 1080, "y": 510 }, { "x": 1160, "y": 510 }, { "x": 1160, "y": 590 }, { "x": 1080, "y": 590 }], "attackStations": [{ "x": 1055, "y": 530 }, { "x": 1055, "y": 550 }, { "x": 1055, "y": 570 }], "sceneObjectPath": "SIDE_ASSAULT_MODE_V1/防守方村落/核心" }
+  },
+  "defenderAnchors": { "GARRISON_FRONT": { "x": 1000, "y": 430 }, "GARRISON_CORE": { "x": 1020, "y": 550 }, "RESERVE_ANCHOR": { "x": 980, "y": 700 } },
+  "additionalNavigationObstacles": [
+    { "id": "side-assault-central-ridge-west", "points": [{ "x": 420, "y": 480 }, { "x": 560, "y": 480 }, { "x": 560, "y": 620 }, { "x": 420, "y": 620 }] },
+    { "id": "side-assault-central-ridge-east", "points": [{ "x": 740, "y": 480 }, { "x": 820, "y": 480 }, { "x": 820, "y": 620 }, { "x": 740, "y": 620 }] },
+    { "id": "side-assault-tower-footprint", "points": [{ "x": 860, "y": 390 }, { "x": 940, "y": 390 }, { "x": 940, "y": 470 }, { "x": 860, "y": 470 }] },
+    { "id": "side-assault-core-01-footprint", "points": [{ "x": 1080, "y": 510 }, { "x": 1160, "y": 510 }, { "x": 1160, "y": 590 }, { "x": 1080, "y": 590 }] }
+  ],
+  "lineOfSightBlockerIds": ["side-assault-central-ridge-west", "side-assault-central-ridge-east", "side-assault-tower-footprint", "side-assault-core-01-footprint"]
+}

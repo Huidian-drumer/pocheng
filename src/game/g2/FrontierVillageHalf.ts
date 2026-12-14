@@ -251,3 +251,4 @@ export function isPointInsidePlayableArea(
 ): boolean {
   return pointInPolygon(point, mapDefinition.groundNavigation.playableArea);
 }
+

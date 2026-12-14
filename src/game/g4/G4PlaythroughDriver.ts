@@ -565,3 +565,4 @@ function cloneSecondaryEffects(
 function distance(left: Readonly<Point>, right: Readonly<Point>): number {
   return Math.hypot(left.x - right.x, left.y - right.y);
 }
+

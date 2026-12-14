@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "modeId": "SIDE_ASSAULT_MODE_V1",
+  "calibrated": false,
+  "processName": "StrategyDefenseSideAssault",
+  "client": {
+    "width": 1280,
+    "height": 720,
+    "tolerancePixels": 4
+  },
+  "points": {
+    "BTN_START": { "x": null, "y": null, "required": true, "purpose": "开始本场并触发 Player 运行时录像" },
+    "BTN_ROLE_INFANTRY": { "x": null, "y": null, "required": true, "purpose": "步兵兵种卡" },
+    "BTN_ROLE_SPEARMAN": { "x": null, "y": null, "required": true, "purpose": "长枪兵兵种卡" },
+    "BTN_ROLE_ARCHER": { "x": null, "y": null, "required": true, "purpose": "弓兵兵种卡" },
+    "BTN_ROLE_SHIELD": { "x": null, "y": null, "required": true, "purpose": "盾兵兵种卡" },
+    "BTN_ROUTE_MAIN": { "x": null, "y": null, "required": true, "purpose": "主路路线按钮" },
+    "BTN_ROUTE_FLANK": { "x": null, "y": null, "required": true, "purpose": "侧路路线按钮" },
+    "BTN_SORTIE": { "x": null, "y": null, "required": true, "purpose": "基地出兵按钮" },
+    "BTN_ADVANCE": { "x": null, "y": null, "required": true, "purpose": "推进按钮" },
+    "BTN_ATTACK_TOWER": { "x": null, "y": null, "required": false, "purpose": "攻击防御塔按钮，备用" },
+    "BTN_RALLY": { "x": null, "y": null, "required": false, "purpose": "集结按钮，备用" },
+    "BTN_TURN": { "x": null, "y": null, "required": true, "purpose": "转线按钮" },
+    "BTN_RETREAT": { "x": null, "y": null, "required": false, "purpose": "撤退按钮，备用" },
+    "BTN_RESTART": { "x": null, "y": null, "required": false, "purpose": "重新开始按钮，验收后备用" },
+    "BTN_RETURN_BATTLE": { "x": null, "y": null, "required": false, "purpose": "返回战场按钮，备用" },
+    "BTN_MAP_OVERVIEW": { "x": null, "y": null, "required": false, "purpose": "地图总览按钮，备用" }
+  }
+}

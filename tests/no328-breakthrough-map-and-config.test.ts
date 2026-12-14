@@ -140,3 +140,4 @@ function pathDistance(start: { x: number; y: number }, path: readonly { x: numbe
   }
   return distance;
 }
+

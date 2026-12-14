@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "SIDE_ASSAULT_WINDOWS_ACCEPTANCE_V1",
+  "modeId": "SIDE_ASSAULT_MODE_V1",
+  "mapId": "MAP01_FRONTIER_VILLAGE",
+  "layoutId": "SIDE_ASSAULT_MODE_V1",
+  "mapLayoutVersion": "NO328_SIDE_ASSAULT_V1",
+  "mapHash": "sha256:4f2c79db18cb0cb52c01b81a251a3b30eca082028293d1de1ab09b3e64e804f5",
+  "configId": "NO328_SIDE_ASSAULT_DEV_CONFIG_S0",
+  "configVersion": "1.0.0",
+  "rulesBuildId": "NO328_SIDE_ASSAULT_RULES_BUILD_2026_10_08_V1",
+  "rulesBuildHash": "sha256:8938ac089f28e109c2d866a335ceb8c5c5ef09f951027565fd95dd6050399ca7",
+  "bundleId": "no328-side-assault-gameplay-host",
+  "bundleHash": "sha256:2380be58a1000916709261ff0eeaece1adfb3e09abdc3a87db3f93585cf370e3",
+  "bundleBytes": 166407,
+  "identityHandshake": "EXPECTED_VALUES_VALIDATED",
+  "evidenceClassification": "ARTIFICIAL_UI_DRIVEN",
+  "inputContract": "OS_SETCURSORPOS_SENDINPUT_ONLY",
+  "observationContract": "GET_HEALTH_SNAPSHOT_EVENTS_ONLY_NO_WRITES",
+  "bridgeBaseUrl": "http://127.0.0.1:4321",
+  "processName": "StrategyDefenseSideAssault",
+  "defaultEvidenceRoot": "ProductionEvidence/SIDE_ASSAULT_MODE_V1",
+  "pollMilliseconds": 150,
+  "resultHoldMilliseconds": 2200,
+  "runtimeTimeoutSeconds": 240,
+  "expectedResult": {
+    "winnerId": "BLUE",
+    "reason": "CORE_DESTROYED",
+    "coreRemainingHp": 0,
+    "towerStatus": "ACTIVE"
+  },
+  "recorder": {
+    "aviPattern": "*SIDE_ASSAULT*.avi",
+    "metadataPattern": "*SIDE_ASSAULT*.json",
+    "minimumBytes": 65536,
+    "startTimeoutSeconds": 30,
+    "finishTimeoutSeconds": 45,
+    "stableMilliseconds": 1200,
+    "producer": "PLAYER_RUNTIME_RECORDER",
+    "requireCompletedMetadata": true,
+    "harnessMayCreateVideo": false
+  },
+  "requiredCaptures": [
+    "01默认总览.png",
+    "02我方基地出兵.png",
+    "03主路推进.png",
+    "04侧路推进与转线.png",
+    "05防御塔附近交战.png",
+    "06核心进攻.png",
+    "07本场结果.png"
+  ],
+  "actions": [
+    {
+      "kind": "waitSnapshot",
+      "label": "等待可操作的准备阶段",
+      "condition": { "path": "phase", "operator": "equals", "value": "PREPARATION" },
+      "timeoutSeconds": 30
+    },
+    { "kind": "capture", "label": "默认总览", "file": "01默认总览.png" },
+    { "kind": "click", "label": "点击开始", "point": "BTN_START", "afterMilliseconds": 250 },
+    { "kind": "waitRecorderStarted", "label": "确认 Player 运行时连续录像已经开始" },
+
+    { "kind": "click", "label": "选择盾兵", "point": "BTN_ROLE_SHIELD" },
+    {
+      "kind": "waitSnapshot",
+      "label": "确认盾兵选择已经生效",
+      "condition": { "path": "selectedRole", "operator": "equals", "value": "shield" },
+      "timeoutSeconds": 10
+    },
+    { "kind": "click", "label": "选择主路", "point": "BTN_ROUTE_MAIN" },
+    {
+      "kind": "waitSnapshot",
+      "label": "确认主路选择已经生效",
+      "condition": { "path": "selectedRoute", "operator": "equals", "value": "MAIN" },
+      "timeoutSeconds": 10
+    },
+    { "kind": "click", "label": "盾兵从我方基地出战", "point": "BTN_SORTIE" },
+    {
+      "kind": "waitEvent",
+      "label": "观察主路盾兵出战",
+      "eventKind": "SORTIE",
+      "conditions": [{ "path": "squadId", "operator": "equals", "value": "blue-shield-1" }],
+      "timeoutSeconds": 15
+    },
+    { "kind": "capture", "label": "我方基地出兵", "file": "02我方基地出兵.png" },
+
+    { "kind": "click", "label": "选择步兵", "point": "BTN_ROLE_INFANTRY" },
+    {
+      "kind": "waitSnapshot",
+      "label": "确认步兵选择已经生效",
+      "condition": { "path": "selectedRole", "operator": "equals", "value": "infantry" },
+      "timeoutSeconds": 10
+    },
+    { "kind": "click", "label": "选择侧路", "point": "BTN_ROUTE_FLANK" },
+    {
+      "kind": "waitSnapshot",
+      "label": "确认侧路选择已经生效",
+      "condition": { "path": "selectedRoute", "operator": "equals", "value": "FLANK" },
+      "timeoutSeconds": 10
+    },
+    { "kind": "click", "label": "第一队步兵从侧路出战", "point": "BTN_SORTIE" },
+    {
+      "kind": "waitEvent",
+      "label": "确认第一队侧路步兵出战",
+      "eventKind": "SORTIE",
+      "conditions": [{ "path": "squadId", "operator": "equals", "value": "blue-infantry-1" }],
+      "timeoutSeconds": 15
+    },
+    { "kind": "click", "label": "第二队步兵从侧路出战", "point": "BTN_SORTIE" },
+    {
+      "kind": "waitEvent",
+      "label": "确认第二队侧路步兵出战",
+      "eventKind": "SORTIE",
+      "conditions": [{ "path": "squadId", "operator": "equals", "value": "blue-infantry-2" }],
+      "timeoutSeconds": 15
+    },
+    { "kind": "click", "label": "选择长枪兵", "point": "BTN_ROLE_SPEARMAN" },
+    {
+      "kind": "waitSnapshot",
+      "label": "确认长枪兵选择已经生效",
+      "condition": { "path": "selectedRole", "operator": "equals", "value": "spearman" },
+      "timeoutSeconds": 10
+    },
+    { "kind": "click", "label": "长枪兵从侧路出战", "point": "BTN_SORTIE" },
+    {
+      "kind": "waitEvent",
+      "label": "确认侧路长枪兵出战",
+      "eventKind": "SORTIE",
+      "conditions": [{ "path": "squadId", "operator": "equals", "value": "blue-spearman-1" }],
+      "timeoutSeconds": 15
+    },
+    { "kind": "click", "label": "选择弓兵", "point": "BTN_ROLE_ARCHER" },
+    {
+      "kind": "waitSnapshot",
+      "label": "确认弓兵选择已经生效",
+      "condition": { "path": "selectedRole", "operator": "equals", "value": "archer" },
+      "timeoutSeconds": 10
+    },
+    { "kind": "click", "label": "第一队弓兵从侧路出战", "point": "BTN_SORTIE" },
+    {
+      "kind": "waitEvent",
+      "label": "确认第一队侧路弓兵出战",
+      "eventKind": "SORTIE",
+      "conditions": [{ "path": "squadId", "operator": "equals", "value": "blue-archer-1" }],
+      "timeoutSeconds": 15
+    },
+    { "kind": "click", "label": "第二队弓兵从侧路出战", "point": "BTN_SORTIE" },
+    {
+      "kind": "waitEvent",
+      "label": "确认第二队侧路弓兵出战",
+      "eventKind": "SORTIE",
+      "conditions": [{ "path": "squadId", "operator": "equals", "value": "blue-archer-2" }],
+      "timeoutSeconds": 15
+    },
+    {
+      "kind": "waitEvent",
+      "label": "观察盾兵到达主路前段",
+      "eventKind": "ROUTE_STAGE_REACHED",
+      "conditions": [
+        { "path": "squadId", "operator": "equals", "value": "blue-shield-1" },
+        { "path": "details.stageId", "operator": "equals", "value": "MAIN_UPPER_ENTRY" }
+      ],
+      "timeoutSeconds": 45
+    },
+    { "kind": "capture", "label": "主路推进", "file": "03主路推进.png" },
+
+    {
+      "kind": "waitEvent",
+      "label": "确认主路盾兵已经吸引炮塔首次开火",
+      "eventKind": "TOWER_PROJECTILE_LAUNCHED",
+      "conditions": [{ "path": "targetSquadId", "operator": "equals", "value": "blue-shield-1" }],
+      "timeoutSeconds": 45
+    },
+    { "kind": "click", "label": "把主路盾兵转向已选侧路", "point": "BTN_TURN" },
+    {
+      "kind": "waitEvent",
+      "label": "观察盾兵进入真实跨线连接",
+      "eventKind": "ROUTE_CONNECTOR_ENTERED",
+      "conditions": [
+        { "path": "squadId", "operator": "equals", "value": "blue-shield-1" },
+        { "path": "details.connectorId", "operator": "containsText", "value": "MAIN_TO_FLANK_CROSS" }
+      ],
+      "timeoutSeconds": 45
+    },
+    { "kind": "capture", "label": "侧路推进与转线", "file": "04侧路推进与转线.png" },
+    {
+      "kind": "waitEvent",
+      "label": "观察转线中的盾兵仍承受炮塔火力",
+      "eventKind": "TOWER_PROJECTILE_LAUNCHED",
+      "conditions": [{ "path": "targetSquadId", "operator": "equals", "value": "blue-shield-1" }],
+      "timeoutSeconds": 45
+    },
+    { "kind": "capture", "label": "防御塔附近交战", "file": "05防御塔附近交战.png" },
+    {
+      "kind": "waitEvent",
+      "label": "确认盾兵完整转入侧路中段",
+      "eventKind": "ROUTE_STAGE_REACHED",
+      "conditions": [
+        { "path": "squadId", "operator": "equals", "value": "blue-shield-1" },
+        { "path": "routeId", "operator": "equals", "value": "FLANK" },
+        { "path": "details.stageId", "operator": "equals", "value": "FLANK_LOWER_MID" }
+      ],
+      "timeoutSeconds": 75
+    },
+    { "kind": "click", "label": "转线完成后命令全军继续进攻", "point": "BTN_ADVANCE" },
+    {
+      "kind": "waitEvent",
+      "label": "观察核心在炮塔仍存活时受到进攻",
+      "eventKind": "ATTACK_STARTED",
+      "conditions": [{ "path": "structureId", "operator": "equals", "value": "CORE_01" }],
+      "timeoutSeconds": 90
+    },
+    { "kind": "capture", "label": "核心进攻", "file": "06核心进攻.png" },
+    { "kind": "waitResult", "label": "等待权威本场结果", "timeoutSeconds": 180 },
+    { "kind": "capture", "label": "本场结果", "file": "07本场结果.png" },
+    { "kind": "holdResult", "label": "保持并持续观察结果画面至少两秒", "milliseconds": 2200 },
+    { "kind": "finalizeRecorder", "label": "确认同局连续 AVI 覆盖到结果保持结束" },
+    { "kind": "drainEvents", "label": "保存最后一批权威事件" },
+    { "kind": "saveSnapshot", "label": "保存最终权威快照", "file": "SIDE_ASSAULT_FINAL_SNAPSHOT.json" }
+  ]
+}

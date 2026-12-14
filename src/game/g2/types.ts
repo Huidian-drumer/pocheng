@@ -216,3 +216,4 @@ export interface ObjectiveObservationView {
   objectives: readonly PublicObjectiveView[];
   squads: readonly ObservedSquadView[];
 }
+

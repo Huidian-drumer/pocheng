@@ -274,3 +274,4 @@ export function isInsideVillageDefenseArea(
 export function pointDistance(left: Point, right: Point): number {
   return Math.hypot(left.x - right.x, left.y - right.y);
 }
+

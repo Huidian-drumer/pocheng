@@ -19,6 +19,12 @@
 
 > 这是可公开分发的源码仓库。私有 3D 演示使用的部分商业美术资产不具备再分发授权，因此仓库只提供自研代码、测试、地图配置和表现层接入代码，不包含商业模型、纹理、动画、原始演示场景或含这些资产的构建。
 
+## 最新开发版本（2026-10-10 源码）
+
+最新主线为原 No328 环境道路战斗：基地出战、主路/侧路、过桥、接敌、战后回到原路线、攻击核心及结算。旧突破战与 Web 模式仍保留。
+
+**最新 3D Windows Player 尚未生成**（上次构建被编辑器许可证阻止）。当前公开仓库能运行 Web 原型、最新规则 Simulation 和本地表现 Bridge，但 Web 原型不等同于最新 3D 战斗。3D 重建需要独立取得合法素材，按 [恢复与构建指南](docs/RESTORE_CURRENT_VERSION.md) 操作。源码不会包含商业场景或成品。
+
 ## 项目状态
 
 | 项目 | 当前状态 |
@@ -72,13 +78,13 @@ npm test
 npm run map:breakthrough:check
 ```
 
-突破战 Simulation 的本地只读表现桥默认监听 `127.0.0.1:4320`：
+最新原道路战斗 Simulation 的本地表现桥默认监听 `127.0.0.1:4322`：
 
 ```bash
-npm run start:breakthrough-bridge
+npm run start:no328-road-live-march-bridge
 ```
 
-Bridge 只接受 localhost 来源，不上传数据，也不包含账号、令牌或商业资产。
+Bridge 只接受 localhost 来源，不上传数据，也不包含账号、令牌或商业资产。旧突破战使用 `npm run start:breakthrough-bridge`（4320）。
 
 ## 玩法与架构
 

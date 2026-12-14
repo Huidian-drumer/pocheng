@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{TITLE}}</title>
+  <style>
+    :root { color-scheme: light; font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif; }
+    body { max-width: 1120px; margin: 0 auto; padding: 28px; background: #f4f6f8; color: #18212b; }
+    header, section { background: #fff; border: 1px solid #d9e0e7; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+    .tag { display: inline-block; padding: 4px 9px; border-radius: 999px; background: #fff0c2; color: #6d4b00; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    figure { margin: 0; border: 1px solid #d9e0e7; border-radius: 9px; overflow: hidden; background: #fff; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { padding: 9px 11px; }
+    a { color: #075ea8; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{{TITLE}}</h1>
+    <p><span class="tag">{{CLASSIFICATION}}</span></p>
+    <p>验收状态：<strong>{{STATUS}}</strong>；生成时间：{{GENERATED_AT}}</p>
+    <p>本页只使用包内相对链接。输入由 Windows OS 指针驱动；观察只读访问 <code>GET /health</code>、<code>GET /snapshot</code>、<code>GET /events</code>。</p>
+  </header>
+  <section>
+    <h2>七个同局画面节点</h2>
+    <div class="grid">{{MEDIA_CARDS}}</div>
+  </section>
+  <section>
+    <h2>连续录像与可复核清单</h2>
+    <ul>{{EVIDENCE_LINKS}}</ul>
+  </section>
+</body>
+</html>

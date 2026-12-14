@@ -1,0 +1,12 @@
+{
+  /* Portable configuration for the archived CPU-only parity tests. */
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "experimentalDecorators": true,
+    "strict": false,
+    "skipLibCheck": true,
+    "noEmit": true
+  }
+}

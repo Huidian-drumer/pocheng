@@ -1,0 +1,390 @@
+{
+  "schemaVersion": "1.0.0",
+  "task": "V1_NO328_BREAKTHROUGH_MAP_RULES_PROOF",
+  "modeId": "NO328_BREAKTHROUGH_PROTOTYPE_V0",
+  "evidenceClassification": "TOOL_SIMULATED_POINTER",
+  "inputContract": "OS_SETCURSORPOS_SENDINPUT_ONLY",
+  "bridgeContract": "GET_OBSERVATION_ONLY_NO_POST",
+  "processName": "StrategyDefenseBreakthrough",
+  "bridgeBaseUrl": "http://127.0.0.1:4320",
+  "defaultEvidenceFolder": "evidence-run",
+  "calibrated": false,
+  "calibratedAt": null,
+  "calibrationMethod": "PENDING_REAL_WINDOWS_PLAYER",
+  "coordinateBasis": "WINDOW_CLIENT_TOP_LEFT_PIXELS",
+  "requiredClient": {
+    "width": 1280,
+    "height": 720,
+    "tolerancePixels": 2
+  },
+  "expectedLayout": {
+    "mapId": "MAP01_FRONTIER_VILLAGE",
+    "layoutId": "NO328_BREAKTHROUGH_PROTOTYPE_V0",
+    "mapHash": "sha256:5fc374717a81b8c5a5e6c80cb49822ba2f4b32e5a4a8bebf48e73361959a9f37"
+  },
+  "expectedIdentity": {
+    "configId": "NO328_BREAKTHROUGH_DEV_TEST_CONFIG_B0",
+    "configVersion": "0.1.0",
+    "rulesBuildId": "NO328_BREAKTHROUGH_RULES_BUILD_2026_09_28_R2",
+    "rulesBuildHash": "sha256:2e68d3efb8f1047f9384077bd7af7c59a7d95d951c2956f94cb6d0a5615766e6",
+    "bundleId": "no328-breakthrough-gameplay-host",
+    "bundleHash": "sha256:214f1369e65dd4b83a02b43572504ea26121970acdc126190548216bddee8ece"
+  },
+  "points": {
+    "startAttack": {
+      "x": 587,
+      "y": 659,
+      "requiresRuntimeCalibration": false,
+      "purpose": "中文开始进攻按钮中心",
+      "source": "BreakthroughPrototypeSceneBuilder BTN_START_ATTACK uiRect"
+    },
+    "infantryCard": {
+      "x": 70,
+      "y": 660,
+      "requiresRuntimeCalibration": false,
+      "purpose": "步兵卡中心",
+      "source": "BreakthroughPrototypeSceneBuilder BTN_ROLE_INFANTRY uiRect"
+    },
+    "spearmanCard": {
+      "x": 182,
+      "y": 660,
+      "requiresRuntimeCalibration": false,
+      "purpose": "长枪兵卡中心",
+      "source": "BreakthroughPrototypeSceneBuilder BTN_ROLE_SPEARMAN uiRect"
+    },
+    "archerCard": {
+      "x": 294,
+      "y": 660,
+      "requiresRuntimeCalibration": false,
+      "purpose": "弓兵卡中心",
+      "source": "BreakthroughPrototypeSceneBuilder BTN_ROLE_ARCHER uiRect"
+    },
+    "shieldCard": {
+      "x": 406,
+      "y": 660,
+      "requiresRuntimeCalibration": false,
+      "purpose": "盾兵卡中心",
+      "source": "BreakthroughPrototypeSceneBuilder BTN_ROLE_SHIELD uiRect"
+    },
+    "rallyButton": {
+      "x": 891,
+      "y": 660,
+      "requiresRuntimeCalibration": false,
+      "purpose": "集结按钮中心",
+      "source": "BreakthroughPrototypeSceneBuilder BTN_RALLY uiRect"
+    },
+    "cancelButton": {
+      "x": 745,
+      "y": 659,
+      "requiresRuntimeCalibration": false,
+      "purpose": "取消按钮中心",
+      "source": "BreakthroughPrototypeSceneBuilder BTN_CANCEL uiRect"
+    },
+    "moreButton": {
+      "x": 1024,
+      "y": 660,
+      "requiresRuntimeCalibration": false,
+      "purpose": "更多按钮中心",
+      "source": "BreakthroughPrototypeSceneBuilder BTN_MORE uiRect"
+    },
+    "restartButton": {
+      "x": 1167,
+      "y": 682,
+      "requiresRuntimeCalibration": false,
+      "purpose": "重新开始按钮中心",
+      "source": "BreakthroughPrototypeSceneBuilder BTN_RESTART uiRect"
+    },
+    "returnHomeButton": {
+      "x": 1122,
+      "y": 634,
+      "requiresRuntimeCalibration": false,
+      "purpose": "回到默认战斗镜头按钮中心",
+      "source": "BreakthroughPrototypeSceneBuilder BTN_RETURN_HOME uiRect"
+    },
+    "overviewButton": {
+      "x": 1212,
+      "y": 634,
+      "requiresRuntimeCalibration": false,
+      "purpose": "地图总览按钮中心",
+      "source": "BreakthroughPrototypeSceneBuilder BTN_OVERVIEW uiRect"
+    },
+    "deployMain": {
+      "x": null,
+      "y": null,
+      "gameplay": { "x": 500.8, "y": 198.2 },
+      "requiresRuntimeCalibration": true,
+      "purpose": "默认战斗镜头中DEPLOY_MAIN地表合法点"
+    },
+    "deployMainEast": {
+      "x": null,
+      "y": null,
+      "gameplay": { "x": 530.8, "y": 198.2 },
+      "requiresRuntimeCalibration": true,
+      "purpose": "DEPLOY_MAIN内与中心相隔30 Gameplay单位的合法候选点（+X）"
+    },
+    "deployMainNorthEast": {
+      "x": null,
+      "y": null,
+      "gameplay": { "x": 515.8, "y": 224.181 },
+      "requiresRuntimeCalibration": true,
+      "purpose": "DEPLOY_MAIN内与中心相隔30 Gameplay单位的合法候选点（+X/+Y）"
+    },
+    "deployMainNorthWest": {
+      "x": null,
+      "y": null,
+      "gameplay": { "x": 485.8, "y": 224.181 },
+      "requiresRuntimeCalibration": true,
+      "purpose": "DEPLOY_MAIN内与中心相隔30 Gameplay单位的合法候选点（-X/+Y）"
+    },
+    "deployMainWest": {
+      "x": null,
+      "y": null,
+      "gameplay": { "x": 470.8, "y": 198.2 },
+      "requiresRuntimeCalibration": true,
+      "purpose": "DEPLOY_MAIN内与中心相隔30 Gameplay单位的合法候选点（-X）"
+    },
+    "deployMainSouthWest": {
+      "x": null,
+      "y": null,
+      "gameplay": { "x": 485.8, "y": 172.219 },
+      "requiresRuntimeCalibration": true,
+      "purpose": "DEPLOY_MAIN内与中心相隔30 Gameplay单位的合法候选点（-X/-Y）"
+    },
+    "deployFlank": {
+      "x": null,
+      "y": null,
+      "gameplay": { "x": 189.1, "y": 611.9 },
+      "requiresRuntimeCalibration": true,
+      "purpose": "默认战斗镜头中DEPLOY_FLANK地表合法点"
+    },
+    "deployFlankEast": {
+      "x": null,
+      "y": null,
+      "gameplay": { "x": 219.1, "y": 611.9 },
+      "requiresRuntimeCalibration": true,
+      "purpose": "DEPLOY_FLANK内与中心相隔30 Gameplay单位的合法候选点（+X）"
+    },
+    "towerTarget": {
+      "x": null,
+      "y": null,
+      "requiresRuntimeCalibration": true,
+      "purpose": "集结选塔时TOWER_01的真实3D碰撞点"
+    },
+    "coreTarget": {
+      "x": null,
+      "y": null,
+      "requiresRuntimeCalibration": true,
+      "purpose": "集结选核心时CORE_01的真实3D碰撞点"
+    },
+    "cameraDragStart": {
+      "x": null,
+      "y": null,
+      "requiresRuntimeCalibration": true,
+      "purpose": "不覆盖UI/单位/目标的3D地表拖动起点"
+    },
+    "cameraDragEnd": {
+      "x": null,
+      "y": null,
+      "requiresRuntimeCalibration": true,
+      "purpose": "镜头拖动终点"
+    },
+    "cameraZoomPoint": {
+      "x": null,
+      "y": null,
+      "requiresRuntimeCalibration": true,
+      "purpose": "不覆盖UI的滚轮缩放点"
+    }
+  },
+  "paths": [
+    {
+      "id": "PATH_A_MAIN_SHIELD_ARCHER",
+      "description": "主路先盾后弓，并连续观察塔战、塔毁与继续推进",
+      "actions": [
+        {
+          "kind": "waitSnapshot",
+          "label": "突破战准备状态与六队待出战池",
+          "condition": { "path": "phase", "operator": "equals", "value": "PREPARATION" },
+          "timeoutSeconds": 30
+        },
+        {
+          "kind": "capture",
+          "label": "默认战斗视角与完整中文UI",
+          "file": "01_默认战斗视角与中文UI.png"
+        },
+        { "kind": "click", "label": "真实指针点击开始进攻", "point": "startAttack" },
+        {
+          "kind": "waitSnapshot",
+          "label": "进入战斗阶段",
+          "condition": { "path": "phase", "operator": "equals", "value": "COMBAT" },
+          "timeoutSeconds": 20
+        },
+        { "kind": "click", "label": "真实指针点击盾兵卡", "point": "shieldCard" },
+        {
+          "kind": "waitSnapshot",
+          "label": "Gameplay确认选择盾兵",
+          "condition": { "path": "selectedRole", "operator": "equals", "value": "shield" },
+          "timeoutSeconds": 8
+        },
+        { "kind": "click", "label": "真实指针点击主路合法地表投放盾兵", "point": "deployMain", "afterMilliseconds": 1500 },
+        {
+          "kind": "waitSnapshot",
+          "label": "盾兵投放后待出战剩余五队",
+          "condition": { "path": "remainingDeploymentRoster", "operator": "countEquals", "value": 5 },
+          "timeoutSeconds": 10
+        },
+        { "kind": "click", "label": "真实指针点击弓兵卡", "point": "archerCard" },
+        {
+          "kind": "waitSnapshot",
+          "label": "Gameplay确认选择弓兵",
+          "condition": { "path": "selectedRole", "operator": "equals", "value": "archer" },
+          "timeoutSeconds": 8
+        },
+        { "kind": "click", "label": "真实指针点击主路合法地表投放弓兵", "point": "deployMainEast", "afterMilliseconds": 1500 },
+        {
+          "kind": "waitSnapshot",
+          "label": "弓兵投放后待出战剩余四队",
+          "condition": { "path": "remainingDeploymentRoster", "operator": "countEquals", "value": 4 },
+          "timeoutSeconds": 10
+        },
+        { "kind": "capture", "label": "主路先盾后弓真实投放", "file": "02_主路先盾后弓.png" },
+        { "kind": "click", "label": "真实指针点击步兵卡", "point": "infantryCard" },
+        { "kind": "waitSnapshot", "label": "Gameplay确认选择第一队步兵", "condition": { "path": "selectedRole", "operator": "equals", "value": "infantry" }, "timeoutSeconds": 8 },
+        { "kind": "click", "label": "真实指针主路投放步兵", "point": "deployMainNorthEast", "afterMilliseconds": 1500 },
+        { "kind": "waitSnapshot", "label": "第一队步兵投放后剩余三队", "condition": { "path": "remainingDeploymentRoster", "operator": "countEquals", "value": 3 }, "timeoutSeconds": 10 },
+        { "kind": "click", "label": "步兵选择保持，直接在主路投放第二队步兵", "point": "deployMainSouthWest", "afterMilliseconds": 1500 },
+        { "kind": "waitSnapshot", "label": "第二队步兵投放后剩余两队", "condition": { "path": "remainingDeploymentRoster", "operator": "countEquals", "value": 2 }, "timeoutSeconds": 10 },
+        { "kind": "click", "label": "真实指针点击长枪兵卡", "point": "spearmanCard" },
+        { "kind": "waitSnapshot", "label": "Gameplay确认选择长枪兵", "condition": { "path": "selectedRole", "operator": "equals", "value": "spearman" }, "timeoutSeconds": 8 },
+        { "kind": "click", "label": "真实指针主路投放长枪兵", "point": "deployMainNorthWest", "afterMilliseconds": 1500 },
+        { "kind": "waitSnapshot", "label": "长枪兵投放后剩余一队", "condition": { "path": "remainingDeploymentRoster", "operator": "countEquals", "value": 1 }, "timeoutSeconds": 10 },
+        { "kind": "click", "label": "真实指针点击第二队弓兵卡", "point": "archerCard" },
+        { "kind": "waitSnapshot", "label": "Gameplay确认选择第二队弓兵", "condition": { "path": "selectedRole", "operator": "equals", "value": "archer" }, "timeoutSeconds": 8 },
+        { "kind": "click", "label": "真实指针主路投放第二队弓兵", "point": "deployMainWest", "afterMilliseconds": 1500 },
+        { "kind": "waitSnapshot", "label": "六队全部真实投放", "condition": { "path": "remainingDeploymentRoster", "operator": "countEquals", "value": 0 }, "timeoutSeconds": 10 },
+        { "kind": "drag", "label": "六队投放完成后真实指针拖动镜头", "from": "cameraDragStart", "to": "cameraDragEnd", "durationMs": 700, "steps": 20 },
+        { "kind": "capture", "label": "镜头拖动动作后的真实画面闭环", "file": "02A_镜头拖动后.png" },
+        { "kind": "wheel", "label": "真实滚轮缩放镜头", "point": "cameraZoomPoint", "delta": 120, "notches": 2 },
+        { "kind": "capture", "label": "滚轮缩放动作后的真实画面闭环", "file": "02B_滚轮缩放后.png" },
+        { "kind": "click", "label": "真实指针点击回村并恢复默认战斗镜头", "point": "returnHomeButton", "afterMilliseconds": 400 },
+        {
+          "kind": "waitEvent",
+          "label": "Simulation观察到塔发射",
+          "eventKind": "TOWER_PROJECTILE_LAUNCHED",
+          "structureId": "TOWER_01",
+          "timeoutSeconds": 70
+        },
+        {
+          "kind": "waitEvent",
+          "label": "Simulation观察到延迟命中",
+          "eventKind": "TOWER_PROJECTILE_HIT",
+          "structureId": "TOWER_01",
+          "timeoutSeconds": 15
+        },
+        { "kind": "capture", "label": "双方交锋与塔开火", "file": "03_双方交锋与塔开火.png" },
+        {
+          "kind": "waitEvent",
+          "label": "塔生命下降",
+          "eventKind": "STRUCTURE_HIT",
+          "structureId": "TOWER_01",
+          "timeoutSeconds": 100
+        },
+        { "kind": "capture", "label": "塔生命下降", "file": "04_防御塔受击.png" },
+        {
+          "kind": "waitEvent",
+          "label": "防御塔被Gameplay摧毁",
+          "eventKind": "STRUCTURE_DESTROYED",
+          "structureId": "TOWER_01",
+          "timeoutSeconds": 150
+        },
+        { "kind": "capture", "label": "塔毁且停止新发射", "file": "05_防御塔被摧毁.png" },
+        {
+          "kind": "waitEvent",
+          "label": "塔毁后部队继续推进并打到核心",
+          "eventKind": "STRUCTURE_HIT",
+          "structureId": "CORE_01",
+          "timeoutSeconds": 90
+        },
+        { "kind": "capture", "label": "塔毁后继续推进核心", "file": "06_继续推进指挥所.png" },
+        {
+          "kind": "waitSnapshot",
+          "label": "自然产生结果，不改HP或跳状态",
+          "condition": { "path": "phase", "operator": "equals", "value": "RESULT" },
+          "timeoutSeconds": 180
+        },
+        { "kind": "waitEvent", "label": "记录权威本场结果事件", "eventKind": "RESULT", "timeoutSeconds": 15 },
+        { "kind": "capture", "label": "主路测试自然结果", "file": "07_主路测试结果.png" },
+        { "kind": "click", "label": "真实指针点击更多", "point": "moreButton" },
+        { "kind": "click", "label": "真实指针点击重新开始", "point": "restartButton" },
+        {
+          "kind": "waitSnapshot",
+          "label": "重新开始清理并恢复六队",
+          "condition": { "path": "remainingDeploymentRoster", "operator": "countEquals", "value": 6 },
+          "timeoutSeconds": 20
+        }
+      ]
+    },
+    {
+      "id": "PATH_B_MAIN_FEINT_FLANK",
+      "description": "主路牵制后从侧向投入",
+      "actions": [
+        { "kind": "click", "label": "真实指针开始第二场", "point": "startAttack" },
+        { "kind": "waitSnapshot", "label": "第二场进入战斗", "condition": { "path": "phase", "operator": "equals", "value": "COMBAT" }, "timeoutSeconds": 20 },
+        { "kind": "click", "label": "选择主路盾兵", "point": "shieldCard" },
+        { "kind": "waitSnapshot", "label": "Gameplay确认主路盾兵", "condition": { "path": "selectedRole", "operator": "equals", "value": "shield" }, "timeoutSeconds": 8 },
+        { "kind": "click", "label": "主路牵制投放", "point": "deployMain", "afterMilliseconds": 1500 },
+        { "kind": "waitSnapshot", "label": "主路盾兵投放完成", "condition": { "path": "remainingDeploymentRoster", "operator": "countEquals", "value": 5 }, "timeoutSeconds": 10 },
+        { "kind": "click", "label": "选择主路弓兵", "point": "archerCard" },
+        { "kind": "waitSnapshot", "label": "Gameplay确认主路弓兵", "condition": { "path": "selectedRole", "operator": "equals", "value": "archer" }, "timeoutSeconds": 8 },
+        { "kind": "click", "label": "主路弓兵投放", "point": "deployMainEast", "afterMilliseconds": 1500 },
+        { "kind": "waitSnapshot", "label": "主路两队投放完成", "condition": { "path": "remainingDeploymentRoster", "operator": "countEquals", "value": 4 }, "timeoutSeconds": 10 },
+        { "kind": "sleep", "label": "保留侧向投入时差", "milliseconds": 2500 },
+        { "kind": "click", "label": "选择侧路步兵", "point": "infantryCard" },
+        { "kind": "waitSnapshot", "label": "Gameplay确认侧路步兵", "condition": { "path": "selectedRole", "operator": "equals", "value": "infantry" }, "timeoutSeconds": 8 },
+        { "kind": "click", "label": "侧向路线投放步兵", "point": "deployFlank", "afterMilliseconds": 1500 },
+        { "kind": "waitSnapshot", "label": "侧路步兵投放完成", "condition": { "path": "remainingDeploymentRoster", "operator": "countEquals", "value": 3 }, "timeoutSeconds": 10 },
+        { "kind": "click", "label": "选择侧路长枪兵", "point": "spearmanCard" },
+        { "kind": "waitSnapshot", "label": "Gameplay确认侧路长枪兵", "condition": { "path": "selectedRole", "operator": "equals", "value": "spearman" }, "timeoutSeconds": 8 },
+        { "kind": "click", "label": "侧向路线投放长枪兵", "point": "deployFlankEast", "afterMilliseconds": 1500 },
+        { "kind": "waitSnapshot", "label": "侧路两队投放完成", "condition": { "path": "remainingDeploymentRoster", "operator": "countEquals", "value": 2 }, "timeoutSeconds": 10 },
+        { "kind": "capture", "label": "主路牵制与侧向投入同屏", "file": "08_主路牵制与侧向投入.png" },
+        { "kind": "note", "label": "第二场可自然继续至结果；不以必须胜利倒推参数", "text": "No HP edit, no AI disable, no state jump." },
+        { "kind": "drainEvents", "label": "重开前保存第二场已经发生的全部事件" },
+        { "kind": "click", "label": "真实指针点击更多", "point": "moreButton" },
+        { "kind": "click", "label": "真实指针点击重新开始", "point": "restartButton" },
+        { "kind": "waitSnapshot", "label": "第二次重开恢复准备", "condition": { "path": "phase", "operator": "equals", "value": "PREPARATION" }, "timeoutSeconds": 20 }
+      ]
+    },
+    {
+      "id": "PATH_C_RALLY_DIRECT_CORE",
+      "description": "集结先取消再正式直接尝试核心",
+      "actions": [
+        { "kind": "click", "label": "真实指针开始第三场", "point": "startAttack" },
+        { "kind": "waitSnapshot", "label": "第三场进入战斗", "condition": { "path": "phase", "operator": "equals", "value": "COMBAT" }, "timeoutSeconds": 20 },
+        { "kind": "click", "label": "选择盾兵", "point": "shieldCard" },
+        { "kind": "waitSnapshot", "label": "Gameplay确认第三场盾兵", "condition": { "path": "selectedRole", "operator": "equals", "value": "shield" }, "timeoutSeconds": 8 },
+        { "kind": "click", "label": "主路投放盾兵", "point": "deployMain", "afterMilliseconds": 1500 },
+        { "kind": "waitSnapshot", "label": "第三场盾兵投放完成", "condition": { "path": "remainingDeploymentRoster", "operator": "countEquals", "value": 5 }, "timeoutSeconds": 10 },
+        { "kind": "click", "label": "选择弓兵", "point": "archerCard" },
+        { "kind": "waitSnapshot", "label": "Gameplay确认第三场弓兵", "condition": { "path": "selectedRole", "operator": "equals", "value": "archer" }, "timeoutSeconds": 8 },
+        { "kind": "click", "label": "主路投放弓兵", "point": "deployMainEast", "afterMilliseconds": 1500 },
+        { "kind": "waitSnapshot", "label": "第三场两队投放完成", "condition": { "path": "remainingDeploymentRoster", "operator": "countEquals", "value": 4 }, "timeoutSeconds": 10 },
+        { "kind": "click", "label": "真实指针点击集结", "point": "rallyButton" },
+        { "kind": "waitSnapshot", "label": "首次集结进入目标选择", "condition": { "path": "rally.mode", "operator": "equals", "value": "SELECTING_TARGET" }, "timeoutSeconds": 10 },
+        { "kind": "click", "label": "真实指针点击取消", "point": "cancelButton" },
+        { "kind": "waitSnapshot", "label": "取消后退出目标选择", "condition": { "path": "rally.mode", "operator": "equals", "value": "IDLE" }, "timeoutSeconds": 10 },
+        { "kind": "waitSnapshot", "label": "取消集结不扣次数", "condition": { "path": "rally.remaining", "operator": "equals", "value": 1 }, "timeoutSeconds": 10 },
+        { "kind": "click", "label": "再次真实指针点击集结", "point": "rallyButton" },
+        { "kind": "waitSnapshot", "label": "第二次集结进入目标选择", "condition": { "path": "rally.mode", "operator": "equals", "value": "SELECTING_TARGET" }, "timeoutSeconds": 10 },
+        { "kind": "click", "label": "真实指针点击CORE_01真实3D目标", "point": "coreTarget" },
+        { "kind": "waitEvent", "label": "Gameplay接受集结直接核心", "eventKind": "RALLY_USED", "structureId": "CORE_01", "timeoutSeconds": 20 },
+        { "kind": "capture", "label": "集结直接尝试核心", "file": "09_集结直接尝试核心.png" },
+        { "kind": "drainEvents", "label": "重开前保存第三场已经发生的全部事件" },
+        { "kind": "click", "label": "真实指针点击更多", "point": "moreButton" },
+        { "kind": "click", "label": "真实指针点击重新开始", "point": "restartButton" },
+        { "kind": "waitSnapshot", "label": "最终重开无残留", "condition": { "path": "remainingDeploymentRoster", "operator": "countEquals", "value": 6 }, "timeoutSeconds": 20 },
+        { "kind": "capture", "label": "重开后的干净准备状态", "file": "10_重新开始无残留.png" }
+      ]
+    }
+  ]
+}
+

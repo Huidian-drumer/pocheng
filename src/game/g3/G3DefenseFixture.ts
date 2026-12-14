@@ -299,3 +299,4 @@ function cloneSquad(squad: SquadState): SquadState {
     rally: { ...squad.rally },
   };
 }
+

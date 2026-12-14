@@ -1,5 +1,7 @@
 # 3D asset setup
 
+For the latest original-road combat integration, see [Restore current version](RESTORE_CURRENT_VERSION.md). The breakthrough instructions below refer to the older reference mode.
+
 This repository intentionally does not contain the commercial assets used by the private 3D prototype.
 
 ## Compatible reference environment

@@ -1,0 +1,10 @@
+{
+  "name": "strategy-defense-m0-cocos-spike",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cocos Creator 3.8.8 presentation spike over the existing deterministic Simulation core",
+  "creator": {
+    "version": "3.8.8"
+  },
+  "uuid": "c197129c-a0c0-409a-9e90-d5d063296952"
+}

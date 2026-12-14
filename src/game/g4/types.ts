@@ -222,3 +222,4 @@ export interface G4IssuedPlayerCommand {
   command: GameplayCommand;
   immediateResult: CommandResult | null;
 }
+

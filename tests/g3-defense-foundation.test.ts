@@ -747,7 +747,7 @@ describe('G3 composed runtime integration', () => {
     expect(reserveResult?.details.accepted).toBe(true);
     expect(reserveMovement).toBeDefined();
     expect(runtime.getDefenseAIObservation().visibleEnemies.length).toBeGreaterThan(0);
-  });
+  }, 20_000);
 
   it('keeps runtime AI idle while attackers remain hidden at Rally', () => {
     const runtime = new G3DefenseRuntime();

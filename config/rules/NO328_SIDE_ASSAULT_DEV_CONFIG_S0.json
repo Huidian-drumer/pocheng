@@ -1,0 +1,37 @@
+{
+  "configId": "NO328_SIDE_ASSAULT_DEV_CONFIG_S0",
+  "configVersion": "1.0.0",
+  "status": "DEV_TEST_CONFIG_NOT_FINAL_BALANCE",
+  "sourceConfigId": "NO328_BREAKTHROUGH_DEV_TEST_CONFIG_B0",
+  "fixedStepSeconds": 0.05,
+  "preparationSeconds": 15,
+  "combatSeconds": 150,
+  "ordinaryDamageMultiplier": 0.55,
+  "rallyUses": 1,
+  "pursuit": {
+    "maxTicks": 40,
+    "maxDistanceFromOrigin": 77.5
+  },
+  "defenderMinimumAssignmentTicks": 40,
+  "tower": {
+    "maxHp": 960,
+    "baseDamage": 27,
+    "resolvedDamage": 14.85,
+    "attackIntervalTicks": 30,
+    "range": 178.25,
+    "projectileFlightTicks": 6,
+    "singleTarget": true
+  },
+  "core": {
+    "maxHp": 1440,
+    "canAttack": false
+  },
+  "roster": [
+    { "squadId": "blue-infantry-1", "role": "infantry" },
+    { "squadId": "blue-infantry-2", "role": "infantry" },
+    { "squadId": "blue-spearman-1", "role": "spearman" },
+    { "squadId": "blue-archer-1", "role": "archer" },
+    { "squadId": "blue-archer-2", "role": "archer" },
+    { "squadId": "blue-shield-1", "role": "shield" }
+  ]
+}

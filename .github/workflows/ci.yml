@@ -21,4 +21,6 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run map:breakthrough:check
+      - run: npm run build:no328-road-live-march-bridge
+      - run: npm run build:side-assault-bridge
       - run: npm test

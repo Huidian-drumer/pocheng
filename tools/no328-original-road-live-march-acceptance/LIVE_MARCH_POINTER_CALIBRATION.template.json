@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "modeId": "NO328_ORIGINAL_ROAD_LIVE_MARCH_V1",
+  "calibrated": false,
+  "processName": "StrategyDefenseNO328OriginalRoadLiveMarch",
+  "client": {
+    "width": 1280,
+    "height": 720,
+    "tolerancePixels": 4
+  },
+  "points": {
+    "BTN_ROLE_INFANTRY": { "x": null, "y": null, "required": true, "purpose": "步兵兵种卡" },
+    "BTN_ROLE_ARCHER": { "x": null, "y": null, "required": true, "purpose": "弓兵兵种卡" },
+    "BTN_ROLE_SHIELD": { "x": null, "y": null, "required": true, "purpose": "盾兵兵种卡" },
+    "BTN_ROUTE_MAIN": { "x": null, "y": null, "required": true, "purpose": "主路按钮；适配层映射合同 BLUE" },
+    "BTN_ROUTE_FLANK": { "x": null, "y": null, "required": true, "purpose": "侧路按钮；适配层映射合同 YELLOW" },
+    "BTN_SORTIE": { "x": null, "y": null, "required": true, "purpose": "从同一实际基地出口出战" },
+    "BTN_RESTART": { "x": null, "y": null, "required": true, "purpose": "重开下一段独立验收" }
+  }
+}

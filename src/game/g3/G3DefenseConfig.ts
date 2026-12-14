@@ -126,3 +126,4 @@ function sameConfig(left: FrontierVillageHalfConfig, right: FrontierVillageHalfC
     && left.primaryRally === right.primaryRally
     && left.secondaryRally === right.secondaryRally;
 }
+
